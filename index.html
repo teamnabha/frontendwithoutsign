@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwasthLink - Healthcare Portal</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            min-height: 100vh; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            margin: 0; 
+        }
+        .container { text-align: center; color: white; }
+        h1 { font-size: 3rem; margin-bottom: 2rem; }
+        .roles { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 2rem; 
+            max-width: 600px; 
+        }
+        .role { 
+            background: rgba(255,255,255,0.1); 
+            padding: 2rem; 
+            border-radius: 20px; 
+            cursor: pointer; 
+            transition: all 0.3s; 
+        }
+        .role:hover { 
+            background: rgba(255,255,255,0.2); 
+            transform: translateY(-5px); 
+        }
+        .icon { font-size: 3rem; margin-bottom: 1rem; }
+        .title { font-size: 1.5rem; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏥 SwasthLink</h1>
+        <div class="roles">
+            <div class="role" onclick="openRole('patient')">
+                <div class="icon">👤</div>
+                <div class="title">Patient</div>
+            </div>
+            <div class="role" onclick="openRole('doctor')">
+                <div class="icon">🩺</div>
+                <div class="title">Doctor</div>
+            </div>
+            <div class="role" onclick="openRole('pharmacist')">
+                <div class="icon">💊</div>
+                <div class="title">Pharmacist</div>
+            </div>
+            <div class="role" onclick="openRole('official')">
+                <div class="icon">🛡️</div>
+                <div class="title">Official</div>
+            </div>
+        </div>
+        <p style="margin-top: 2rem; opacity: 0.8;">Start your original projects first, then click your role</p>
+    </div>
+    
+    <script>
+        function openRole(role) {
+            // Direct connections for all roles (simple and unchanged)
+            const ports = { 
+                patient: 8081, 
+                doctor: 8084,
+                pharmacist: 8083,
+                official: 8082
+            };
+            const url = `http://localhost:${ports[role]}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>

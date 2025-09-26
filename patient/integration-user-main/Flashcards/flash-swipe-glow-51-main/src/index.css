@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Healthcare Flashcard Design System - Modern Medical App Aesthetic */
+
+@layer base {
+  :root {
+    /* Base backgrounds with healthcare-inspired gradients */
+    --background: 220 30% 97%;
+    --background-gradient: linear-gradient(135deg, hsl(195 100% 95%), hsl(210 100% 97%), hsl(225 60% 98%));
+    --foreground: 215 25% 15%;
+
+    /* Card system with medical app inspiration */
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+    --card-shadow: 0 8px 32px -4px hsl(195 45% 85% / 0.3);
+    --card-border: 195 30% 92%;
+
+    /* Healthcare color palette */
+    --primary: 195 85% 45%; /* Medical blue */
+    --primary-light: 195 85% 65%;
+    --primary-dark: 195 85% 35%;
+    --primary-foreground: 0 0% 100%;
+    --primary-gradient: linear-gradient(135deg, hsl(195 85% 45%), hsl(210 85% 55%));
+
+    --secondary: 145 60% 45%; /* Healthcare green */
+    --secondary-light: 145 60% 65%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-gradient: linear-gradient(135deg, hsl(145 60% 45%), hsl(165 60% 50%));
+
+    /* Emergency/urgent colors */
+    --emergency: 10 85% 55%; /* Medical red */
+    --emergency-light: 10 85% 75%;
+    --emergency-foreground: 0 0% 100%;
+    --emergency-gradient: linear-gradient(135deg, hsl(10 85% 55%), hsl(25 85% 60%));
+
+    /* Wellness colors */
+    --wellness: 270 60% 65%; /* Calming purple */
+    --wellness-light: 270 60% 85%;
+    --wellness-foreground: 0 0% 100%;
+    --wellness-gradient: linear-gradient(135deg, hsl(270 60% 65%), hsl(285 60% 70%));
+
+    /* UI Elements */
+    --muted: 195 20% 96%;
+    --muted-foreground: 215 15% 50%;
+    --accent: 195 100% 95%;
+    --accent-foreground: 195 85% 35%;
+
+    --border: 195 25% 90%;
+    --input: 195 25% 94%;
+    --ring: 195 85% 45%;
+    --radius: 1rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark mode for healthcare app */
+    --background: 215 25% 8%;
+    --background-gradient: linear-gradient(135deg, hsl(215 30% 8%), hsl(220 35% 10%), hsl(210 40% 12%));
+    --foreground: 195 20% 95%;
+
+    --card: 215 25% 12%;
+    --card-foreground: 195 20% 95%;
+    --card-shadow: 0 8px 32px -4px hsl(215 50% 5% / 0.5);
+    --card-border: 215 20% 20%;
+
+    --primary: 195 85% 55%;
+    --primary-light: 195 85% 75%;
+    --primary-dark: 195 85% 45%;
+    --primary-foreground: 215 25% 8%;
+    --primary-gradient: linear-gradient(135deg, hsl(195 85% 55%), hsl(210 85% 65%));
+
+    --secondary: 145 60% 55%;
+    --secondary-light: 145 60% 75%;
+    --secondary-foreground: 215 25% 8%;
+    --secondary-gradient: linear-gradient(135deg, hsl(145 60% 55%), hsl(165 60% 60%));
+
+    --emergency: 10 85% 65%;
+    --emergency-light: 10 85% 85%;
+    --emergency-foreground: 215 25% 8%;
+    --emergency-gradient: linear-gradient(135deg, hsl(10 85% 65%), hsl(25 85% 70%));
+
+    --wellness: 270 60% 75%;
+    --wellness-light: 270 60% 90%;
+    --wellness-foreground: 215 25% 8%;
+    --wellness-gradient: linear-gradient(135deg, hsl(270 60% 75%), hsl(285 60% 80%));
+
+    --muted: 215 20% 15%;
+    --muted-foreground: 195 15% 65%;
+    --accent: 215 25% 15%;
+    --accent-foreground: 195 20% 95%;
+
+    --border: 215 20% 20%;
+    --input: 215 20% 15%;
+    --ring: 195 85% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply text-foreground font-sans;
+    background: var(--background-gradient);
+    min-height: 100vh;
+  }
+
+  /* Healthcare app specific styles */
+  .gradient-primary {
+    background: var(--primary-gradient);
+  }
+
+  .gradient-secondary {
+    background: var(--secondary-gradient);
+  }
+
+  .gradient-emergency {
+    background: var(--emergency-gradient);
+  }
+
+  .gradient-wellness {
+    background: var(--wellness-gradient);
+  }
+
+  .card-shadow {
+    box-shadow: var(--card-shadow);
+  }
+
+  /* Smooth transitions for medical app feel */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Swipe animations */
+  .swipe-animation {
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  /* Medical iconography enhancement */
+  .medical-icon {
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  }
+}

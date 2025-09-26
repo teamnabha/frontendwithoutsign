@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 215 25% 27%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 27%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 27%;
+
+    --primary: 190 85% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 270 50% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 180 100% 85%;
+    --accent-foreground: 215 25% 27%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 210 40% 90%;
+    --input: 210 40% 94%;
+    --ring: 190 85% 45%;
+
+    /* Healthcare theme colors */
+    --healthcare-primary: 190 85% 45%;
+    --healthcare-secondary: 270 50% 50%;
+    --healthcare-accent: 180 100% 85%;
+    --healthcare-gradient: linear-gradient(135deg, hsl(190, 85%, 45%), hsl(270, 50%, 50%));
+    --healthcare-light: 190 100% 95%;
+    
+    /* Shadows and effects */
+    --shadow-healthcare: 0 10px 30px -10px hsl(190 85% 45% / 0.2);
+    --shadow-glow: 0 0 20px hsl(190 85% 45% / 0.15);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 215 30% 12%;
+    --foreground: 210 20% 98%;
+
+    --card: 215 25% 16%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 215 25% 16%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 190 85% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 270 50% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 215 25% 20%;
+    --muted-foreground: 210 20% 65%;
+
+    --accent: 215 25% 20%;
+    --accent-foreground: 210 20% 98%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 215 25% 20%;
+    --input: 215 25% 20%;
+    --ring: 190 85% 45%;
+
+    /* Dark mode healthcare colors */
+    --healthcare-primary: 190 85% 45%;
+    --healthcare-secondary: 270 50% 55%;
+    --healthcare-accent: 180 100% 85%;
+    --healthcare-gradient: linear-gradient(135deg, hsl(190, 85%, 45%), hsl(270, 50%, 55%));
+    --healthcare-light: 215 25% 20%;
+
+    --shadow-healthcare: 0 10px 30px -10px hsl(190 85% 45% / 0.3);
+    --shadow-glow: 0 0 20px hsl(190 85% 45% / 0.25);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
