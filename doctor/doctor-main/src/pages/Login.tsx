@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Mail, Lock, Stethoscope } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { supabase } from "@/lib/supabase";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -23,18 +24,56 @@ const Login = () => {
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    
-    // Simulate login process
-    setTimeout(() => {
+  e.preventDefault();
+  setLoading(true);
+
+  const email = formData.email.trim().toLowerCase();
+
+  try {
+    const { data, error } = await supabase.functions.invoke(
+      "doctor-appointments",
+      {
+        body: { action: "list" },
+        headers: {
+          "x-doctor-email": email,
+          "x-doctor-password": formData.password,
+        },
+      }
+    );
+
+    if (error || data?.error) {
       toast({
-        title: t("loginSuccessful"),
-        description: t("welcomeBackToSwasthLink"),
+        title: "Login failed",
+        description: data?.error || error?.message || "Invalid credentials",
+        variant: "destructive",
       });
-      navigate("/dashboard");
-    }, 1000);
-  };
+      return;
+    }
+
+    sessionStorage.setItem(
+      "swasthlink_doctor_session",
+      JSON.stringify({
+        email,
+        password: formData.password,
+      })
+    );
+
+    toast({
+      title: "Login successful",
+      description: "Welcome to SwasthLink!",
+    });
+
+    navigate("/dashboard");
+  } catch (error) {
+    toast({
+      title: "Login failed",
+      description: "Unable to connect to the server.",
+      variant: "destructive",
+    });
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-accent/20 via-medical-bg to-primary/5 flex items-center justify-center p-4">

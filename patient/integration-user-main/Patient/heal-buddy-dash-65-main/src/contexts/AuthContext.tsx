@@ -1,4 +1,6 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+
+import React, { createContext, useContext, useState, useEffect } from "react";
+import { supabase } from "@/lib/supabase";
 
 interface User {
   id: string;
@@ -9,7 +11,12 @@ interface User {
 
 interface AuthContextType {
   user: User | null;
-  login: (credentials: { email?: string; phone?: string; password: string; name?: string }) => Promise<boolean>;
+  login: (credentials: {
+    email?: string;
+    phone?: string;
+    password: string;
+    name?: string;
+  }) => Promise<boolean>;
   logout: () => void;
   isLoading: boolean;
 }
@@ -21,42 +28,69 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Check if user is already logged in
-    const savedUser = localStorage.getItem('medcare_user');
-    if (savedUser) {
-      setUser(JSON.parse(savedUser));
-    }
-    setIsLoading(false);
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      const authUser = session?.user;
+
+      if (authUser) {
+        setUser({
+          id: authUser.id,
+          name:
+            authUser.user_metadata?.full_name ||
+            authUser.email ||
+            "Patient",
+          email: authUser.email,
+          phone: authUser.phone,
+        });
+      } else {
+        setUser(null);
+      }
+
+      setIsLoading(false);
+    });
+
+    return () => subscription.unsubscribe();
   }, []);
 
-  const login = async (credentials: { email?: string; phone?: string; password: string; name?: string }) => {
-    setIsLoading(true);
-    
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    // Basic validation - in real app this would be server-side
-    if (credentials.password.length < 6) {
-      setIsLoading(false);
+  const login = async (credentials: {
+    email?: string;
+    phone?: string;
+    password: string;
+    name?: string;
+  }): Promise<boolean> => {
+    if (!credentials.email) {
       return false;
     }
 
-    const userData: User = {
-      id: Date.now().toString(),
-      name: credentials.name || "Dr. Sarah Johnson",
-      email: credentials.email,
-      phone: credentials.phone,
-    };
+    setIsLoading(true);
 
-    setUser(userData);
-    localStorage.setItem('medcare_user', JSON.stringify(userData));
-    setIsLoading(false);
-    return true;
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: credentials.email,
+        password: credentials.password,
+      });
+
+      if (error) {
+        console.error("Login failed:", error.message);
+        return false;
+      }
+
+      return true;
+    } catch (error) {
+      console.error("Login error:", error);
+      return false;
+    } finally {
+      setIsLoading(false);
+    }
   };
 
-  const logout = () => {
-    setUser(null);
-    localStorage.removeItem('medcare_user');
+  const logout = async () => {
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+      console.error("Logout failed:", error.message);
+    }
   };
 
   return (
@@ -68,8 +102,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
 export function useAuth() {
   const context = useContext(AuthContext);
+
   if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
+    throw new Error("useAuth must be used within an AuthProvider");
   }
+
   return context;
 }
