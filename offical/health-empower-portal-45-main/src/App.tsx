@@ -33,7 +33,7 @@ const App = () => (
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <BrowserRouter>
+        <BrowserRouter basename="/official">
           <Routes>
             <Route path="/" element={
               localStorage.getItem('currentUser') ? 

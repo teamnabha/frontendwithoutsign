@@ -4,17 +4,26 @@ import LoginCard from "@/components/LoginCard";
 import LanguageDropdown from "@/components/LanguageDropdown";
 import { useLanguage } from "@/contexts/LanguageContext";
 import swasthlinkLogo from "@/assets/swasthlink-logo.jpeg";
-
+import { useNavigate } from "react-router-dom";
 const Index = () => {
+  const navigate = useNavigate();
   const { toast } = useToast();
   const { t } = useLanguage();
 
   const handleLogin = (userType: string) => {
-    toast({
-      title: `${userType} ${t.loginToast.title}`,
-      description: t.loginToast.description,
-    });
+  const routes: Record<string, string> = {
+    [t.patient.title]: "/patient/",
+    [t.doctor.title]: "/doctor/",
+    [t.pharmacist.title]: "/pharmacist/",
+    [t.official.title]: "/official/",
   };
+
+  const route = routes[userType];
+
+  if (route) {
+    window.location.href = route;
+  }
+};
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-healthcare-light/30 to-healthcare-accent/20">

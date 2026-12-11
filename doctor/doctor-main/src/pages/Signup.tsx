@@ -51,10 +51,10 @@ const Signup = () => {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="english">🇺🇸 English</SelectItem>
-              <SelectItem value="hindi">🇮🇳 हिंदी</SelectItem>
-              <SelectItem value="punjabi">🇮🇳 ਪੰਜਾਬੀ</SelectItem>
-              <SelectItem value="telugu">🇮🇳 తెలుగు</SelectItem>
+              <SelectItem value="en">🇺🇸 English</SelectItem>
+              <SelectItem value="hi">🇮🇳 हिंदी</SelectItem>
+              <SelectItem value="pa">🇮🇳 ਪੰਜਾਬੀ</SelectItem>
+              <SelectItem value="te">🇮🇳 తెలుగు</SelectItem>
             </SelectContent>
           </Select>
         </div>

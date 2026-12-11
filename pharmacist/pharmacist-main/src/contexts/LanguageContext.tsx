@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
-export type Language = 'english' | 'hindi' | 'telugu' | 'punjabi';
+export type Language = 'en' | 'hi' | 'te' | 'pa';
 
 interface LanguageContextType {
   language: Language;
@@ -9,7 +9,7 @@ interface LanguageContextType {
 }
 
 const translations = {
-  english: {
+  en: {
     // Login/Auth
     welcomeBack: "Welcome Back",
     createAccount: "Create Account",
@@ -157,7 +157,7 @@ const translations = {
     hasReachedCritical: "has reached critical stock level"
   },
   
-  hindi: {
+  hi: {
     // Login/Auth
     welcomeBack: "वापस स्वागत है",
     createAccount: "खाता बनाएं",
@@ -305,7 +305,7 @@ const translations = {
     hasReachedCritical: "महत्वपूर्ण स्टॉक स्तर तक पहुंच गया है"
   },
   
-  telugu: {
+  te: {
     // Login/Auth
     welcomeBack: "తిరిగి స్వాగతం",
     createAccount: "ఖాతా సృష్టించండి",
@@ -381,7 +381,7 @@ const translations = {
     
     // Add Medicine additional
     addNewMed: "కొత్త మందు జోడించండి",
-    enterMedDetails: "ఇన్వెంటరీకి జోడించడానికి మందు వివరాలను నమోదు చేయండి",
+    enterMedDetails: "ఇన్వెంటరీకి జోడింचడానికి మందు వివరాలను నమోదు చేయండి",
     enterMedName: "మందు పేరు నమోదు చేయండి (ఉదా: పారాసిటమాల్ 500mg)",
     enterDosageExample: "మోతాదు నమోదు చేయండి (ఉదా: 500mg, 250ml)",
     stockQuantity: "స్టాక్ పరిమాణం",
@@ -453,7 +453,7 @@ const translations = {
     hasReachedCritical: "క్రిటికల్ స్టాక్ స్థాయికి చేరుకుంది"
   },
   
-  punjabi: {
+  pa: {
     // Login/Auth
     welcomeBack: "ਵਾਪਸ ਜੀ ਆਇਆਂ ਨੂੰ",
     createAccount: "ਖਾਤਾ ਬਣਾਓ",
@@ -609,9 +609,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     const userProfile = localStorage.getItem("userProfile");
     if (userProfile) {
       const profile = JSON.parse(userProfile);
-      return profile.language || 'english';
+      return profile.language || 'en';
     }
-    return 'english';
+    return 'en';
   });
 
   const setLanguage = (lang: Language) => {
@@ -636,8 +636,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       const userProfile = localStorage.getItem("userProfile");
       if (userProfile) {
         const profile = JSON.parse(userProfile);
-        if (profile.language && profile.language !== language) {
-          setLanguageState(profile.language);
+        if (profile.language && profile.language !== language && (profile.language === 'en' || profile.language === 'hi' || profile.language === 'pa' || profile.language === 'te')) {
+          setLanguageState(profile.language as Language);
         }
       }
     };

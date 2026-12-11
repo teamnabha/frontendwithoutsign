@@ -19,10 +19,12 @@ import {
   Upload
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const Settings = () => {
   const { toast } = useToast();
-  
+  const { t, language, setLanguage } = useLanguage();
+
   const [settings, setSettings] = useState({
     // Notification Settings
     emailNotifications: true,
@@ -37,7 +39,7 @@ const Settings = () => {
     
     // Appearance Settings
     theme: "light",
-    language: "english",
+    language: "en",
     dateFormat: "mm/dd/yyyy",
     timeFormat: "12h",
     
@@ -47,7 +49,7 @@ const Settings = () => {
     sessionTimeout: "30"
   });
 
-  const handleSettingChange = (key: string, value: any) => {
+  const updateSettings = (key: string, value: any) => {
     setSettings(prev => ({
       ...prev,
       [key]: value
@@ -116,7 +118,7 @@ const Settings = () => {
                   <Switch
                     id="email-notifications"
                     checked={settings.emailNotifications}
-                    onCheckedChange={(checked) => handleSettingChange('emailNotifications', checked)}
+                    onCheckedChange={(checked) => updateSettings('emailNotifications', checked)}
                   />
                 </div>
 
@@ -128,7 +130,7 @@ const Settings = () => {
                   <Switch
                     id="push-notifications"
                     checked={settings.pushNotifications}
-                    onCheckedChange={(checked) => handleSettingChange('pushNotifications', checked)}
+                    onCheckedChange={(checked) => updateSettings('pushNotifications', checked)}
                   />
                 </div>
 
@@ -140,7 +142,7 @@ const Settings = () => {
                   <Switch
                     id="appointment-reminders"
                     checked={settings.appointmentReminders}
-                    onCheckedChange={(checked) => handleSettingChange('appointmentReminders', checked)}
+                    onCheckedChange={(checked) => updateSettings('appointmentReminders', checked)}
                   />
                 </div>
 
@@ -152,7 +154,7 @@ const Settings = () => {
                   <Switch
                     id="prescription-alerts"
                     checked={settings.prescriptionAlerts}
-                    onCheckedChange={(checked) => handleSettingChange('prescriptionAlerts', checked)}
+                    onCheckedChange={(checked) => updateSettings('prescriptionAlerts', checked)}
                   />
                 </div>
               </CardContent>
@@ -171,7 +173,7 @@ const Settings = () => {
                   <Label htmlFor="profile-visibility">Profile Visibility</Label>
                   <Select
                     value={settings.profileVisibility}
-                    onValueChange={(value) => handleSettingChange('profileVisibility', value)}
+                    onValueChange={(value) => updateSettings('profileVisibility', value)}
                   >
                     <SelectTrigger className="mt-2">
                       <SelectValue />
@@ -192,7 +194,7 @@ const Settings = () => {
                   <Switch
                     id="data-sharing"
                     checked={settings.dataSharing}
-                    onCheckedChange={(checked) => handleSettingChange('dataSharing', checked)}
+                    onCheckedChange={(checked) => updateSettings('dataSharing', checked)}
                   />
                 </div>
 
@@ -204,7 +206,7 @@ const Settings = () => {
                   <Switch
                     id="anonymous-analytics"
                     checked={settings.anonymousAnalytics}
-                    onCheckedChange={(checked) => handleSettingChange('anonymousAnalytics', checked)}
+                    onCheckedChange={(checked) => updateSettings('anonymousAnalytics', checked)}
                   />
                 </div>
 
@@ -212,7 +214,7 @@ const Settings = () => {
                   <Label htmlFor="session-timeout">Session Timeout (minutes)</Label>
                   <Select
                     value={settings.sessionTimeout}
-                    onValueChange={(value) => handleSettingChange('sessionTimeout', value)}
+                    onValueChange={(value) => updateSettings('sessionTimeout', value)}
                   >
                     <SelectTrigger className="mt-2">
                       <SelectValue />
@@ -237,39 +239,37 @@ const Settings = () => {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
-                <div>
-                  <Label htmlFor="theme">Theme</Label>
-                  <Select
-                    value={settings.theme}
-                    onValueChange={(value) => handleSettingChange('theme', value)}
-                  >
-                    <SelectTrigger className="mt-2">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="light">Light</SelectItem>
-                      <SelectItem value="dark">Dark</SelectItem>
-                      <SelectItem value="system">System</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {/* Language Selection */}
+                  <div className="space-y-2">
+                    <Label htmlFor="language">{t('language')}</Label>
+                    <Select value={language} onValueChange={setLanguage}>
+                      <SelectTrigger id="language">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="en">🇺🇸 English</SelectItem>
+                        <SelectItem value="hi">🇮🇳 हिंदी</SelectItem>
+                        <SelectItem value="pa">🇮🇳 ਪੰਜਾਬੀ</SelectItem>
+                        <SelectItem value="te">🇮🇳 తెలుగు</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
 
-                <div>
-                  <Label htmlFor="language">Language</Label>
-                  <Select
-                    value={settings.language}
-                    onValueChange={(value) => handleSettingChange('language', value)}
-                  >
-                    <SelectTrigger className="mt-2">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="english">🇺🇸 English</SelectItem>
-                      <SelectItem value="spanish">🇪🇸 Spanish</SelectItem>
-                      <SelectItem value="french">🇫🇷 French</SelectItem>
-                      <SelectItem value="german">🇩🇪 German</SelectItem>
-                    </SelectContent>
-                  </Select>
+                  {/* Theme Selection */}
+                  <div className="space-y-2">
+                    <Label htmlFor="theme">{t('theme')}</Label>
+                    <Select value={settings.theme} onValueChange={(value) => updateSettings('theme', value as any)}>
+                      <SelectTrigger id="theme">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="light">{t('light')}</SelectItem>
+                        <SelectItem value="dark">{t('dark')}</SelectItem>
+                        <SelectItem value="system">{t('system')}</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -277,7 +277,7 @@ const Settings = () => {
                     <Label htmlFor="date-format">Date Format</Label>
                     <Select
                       value={settings.dateFormat}
-                      onValueChange={(value) => handleSettingChange('dateFormat', value)}
+                      onValueChange={(value) => updateSettings('dateFormat', value)}
                     >
                       <SelectTrigger className="mt-2">
                         <SelectValue />
@@ -294,7 +294,7 @@ const Settings = () => {
                     <Label htmlFor="time-format">Time Format</Label>
                     <Select
                       value={settings.timeFormat}
-                      onValueChange={(value) => handleSettingChange('timeFormat', value)}
+                      onValueChange={(value) => updateSettings('timeFormat', value)}
                     >
                       <SelectTrigger className="mt-2">
                         <SelectValue />
@@ -326,7 +326,7 @@ const Settings = () => {
                   <Switch
                     id="auto-save"
                     checked={settings.autoSave}
-                    onCheckedChange={(checked) => handleSettingChange('autoSave', checked)}
+                    onCheckedChange={(checked) => updateSettings('autoSave', checked)}
                   />
                 </div>
 
@@ -334,7 +334,7 @@ const Settings = () => {
                   <Label htmlFor="backup-frequency">Backup Frequency</Label>
                   <Select
                     value={settings.backupFrequency}
-                    onValueChange={(value) => handleSettingChange('backupFrequency', value)}
+                    onValueChange={(value) => updateSettings('backupFrequency', value)}
                   >
                     <SelectTrigger className="mt-2">
                       <SelectValue />

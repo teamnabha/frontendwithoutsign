@@ -1,0 +1,39 @@
+{
+"framework": null,
+  "buildCommand": "node build-all.mjs",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/patient",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/patient/:path*",
+      "destination": "/patient/index.html"
+    },
+    {
+      "source": "/doctor",
+      "destination": "/doctor/index.html"
+    },
+    {
+      "source": "/doctor/:path*",
+      "destination": "/doctor/index.html"
+    },
+    {
+      "source": "/pharmacist",
+      "destination": "/pharmacist/index.html"
+    },
+    {
+      "source": "/pharmacist/:path*",
+      "destination": "/pharmacist/index.html"
+    },
+    {
+      "source": "/official",
+      "destination": "/official/index.html"
+    },
+    {
+      "source": "/official/:path*",
+      "destination": "/official/index.html"
+    }
+  ]
+}

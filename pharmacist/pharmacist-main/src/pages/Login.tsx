@@ -52,10 +52,10 @@ const Login = () => {
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="english">English</SelectItem>
-            <SelectItem value="hindi">हिंदी (Hindi)</SelectItem>
-            <SelectItem value="telugu">తెలుగు (Telugu)</SelectItem>
-            <SelectItem value="punjabi">ਪੰਜਾਬੀ (Punjabi)</SelectItem>
+            <SelectItem value="en">🇺🇸 English</SelectItem>
+            <SelectItem value="hi">🇮🇳 हिंदी</SelectItem>
+            <SelectItem value="pa">🇮🇳 ਪੰਜਾਬੀ</SelectItem>
+            <SelectItem value="te">🇮🇳 తెలుగు</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -182,10 +182,10 @@ const Login = () => {
                 <SelectValue placeholder={t("selectLanguagePlaceholder")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="english">English</SelectItem>
-                <SelectItem value="hindi">हिंदी (Hindi)</SelectItem>
-                <SelectItem value="telugu">తెలుగు (Telugu)</SelectItem>
-                <SelectItem value="punjabi">ਪੰਜਾਬੀ (Punjabi)</SelectItem>
+                <SelectItem value="en">🇺🇸 English</SelectItem>
+                <SelectItem value="hi">🇮🇳 हिंदी</SelectItem>
+                <SelectItem value="pa">🇮🇳 ਪੰਜਾਬੀ</SelectItem>
+                <SelectItem value="te">🇮🇳 తెలుగు</SelectItem>
               </SelectContent>
             </Select>
           </div>

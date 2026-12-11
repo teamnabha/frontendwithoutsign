@@ -1,0 +1,18 @@
+.vercel
+.env*
+
+# Dependencies and build files
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+
+# Backup and archive files
+_integration_backup/
+app.zip
+server-old-backup.js
+
+# Environment and secret files
+.env
+.env.*
+!.env.example

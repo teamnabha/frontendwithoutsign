@@ -166,7 +166,7 @@ export default function AISymptomChecker() {
         <div className="space-y-6">
           <div className="flex items-center justify-center mb-4">
             <Stethoscope className="w-12 h-12 mr-4" />
-            <h1 className="text-4xl md:text-6xl font-bold">AI Symptom Checker</h1>
+            <h1 className="text-4xl md:text-6xl font-bold">{t('aiSymptomChecker')}</h1>
           </div>
           
           <p className="text-xl md:text-2xl text-white/90 max-w-2xl mx-auto">
@@ -379,7 +379,7 @@ export default function AISymptomChecker() {
                               } else if (language === 'te') {
                                 text = `${conditionName}। ${conditionDescription}। ${Math.round(result.matchPercentage)} శాతం మ్యాచ్।`;
                               } else if (language === 'pa') {
-                                text = `${conditionName}। ${conditionDescription}। ${Math.round(result.matchPercentage)} ਪ੍ਰਤੀਸ਼ਤ ਮੈਚ।`;
+                                text = `${conditionName}। ${conditionDescription}। ${Math.round(result.matchPercentage)} ਪ੍ਰਤੀਸ਼ਤ ਮੈਚ।`;
                               } else {
                                 text = `${conditionName}. ${conditionDescription}. ${Math.round(result.matchPercentage)} percent match.`;
                               }

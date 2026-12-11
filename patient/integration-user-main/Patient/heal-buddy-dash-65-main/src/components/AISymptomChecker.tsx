@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -20,7 +21,7 @@ interface SymptomAnalysis {
 // Symptom database for rule-based analysis
 const symptomDatabase = {
   critical: [
-    'chest pain', 'difficulty breathing', 'severe bleeding', 'unconscious', 
+    'chest pain', 'difficulty breathing', 'severe bleeding', 'unconscious',
     'severe head injury', 'heart attack', 'stroke', 'seizure', 'severe allergic reaction',
     'heavy bleeding', 'severe burns', 'choking', 'severe chest pain', 'cannot breathe'
   ],
@@ -36,7 +37,6 @@ const symptomDatabase = {
 };
 
 const suggestionDatabase = {
-  // Normal suggestions
   fever: [
     "Rest and drink plenty of fluids",
     "Take fever-reducing medication like paracetamol",
@@ -61,7 +61,6 @@ const suggestionDatabase = {
     "Avoid irritants like smoke",
     "Try throat lozenges"
   ],
-  // Medium suggestions
   'high fever': [
     "Monitor temperature closely",
     "Take fever reducers regularly",
@@ -74,7 +73,6 @@ const suggestionDatabase = {
     "Use heating pad for comfort",
     "Monitor for worsening symptoms"
   ],
-  // Critical - immediate medical attention
   'chest pain': [
     "Call emergency services immediately",
     "Do not drive yourself to hospital",
@@ -124,7 +122,6 @@ export function AISymptomChecker() {
     let shouldSeeDoctor = false;
     let urgency = '';
 
-    // Check for critical symptoms first
     for (const criticalSymptom of symptomDatabase.critical) {
       if (userSymptoms.includes(criticalSymptom)) {
         severity = 'critical';
@@ -139,7 +136,6 @@ export function AISymptomChecker() {
       }
     }
 
-    // Check for medium symptoms if not critical
     if (severity !== 'critical') {
       for (const mediumSymptom of symptomDatabase.medium) {
         if (userSymptoms.includes(mediumSymptom)) {
@@ -157,7 +153,6 @@ export function AISymptomChecker() {
       }
     }
 
-    // Check for normal symptoms if not medium or critical
     if (severity === 'normal') {
       for (const normalSymptom of symptomDatabase.normal) {
         if (userSymptoms.includes(normalSymptom)) {
@@ -173,7 +168,6 @@ export function AISymptomChecker() {
       }
     }
 
-    // Default suggestions if no specific matches
     if (suggestions.length === 0) {
       if (severity === 'normal') {
         suggestions = [
@@ -210,9 +204,9 @@ export function AISymptomChecker() {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button 
-          variant="outline" 
-          size="sm" 
+        <Button
+          variant="outline"
+          size="sm"
           className="flex items-center gap-2 text-primary border-primary hover:bg-primary hover:text-primary-foreground"
         >
           {t('aiSymptomChecker')}
@@ -230,7 +224,6 @@ export function AISymptomChecker() {
         </DialogHeader>
 
         <div className="space-y-4">
-          {/* Symptom Input */}
           <div className="space-y-2">
             <label className="text-sm font-medium">{t('enterSymptoms')}</label>
             <Textarea
@@ -242,15 +235,13 @@ export function AISymptomChecker() {
             />
           </div>
 
-          {/* Analyze Button */}
-          <Button 
+          <Button
             onClick={analyzeSymptoms}
             className="w-full"
           >
             {t('analyzeSymptoms')}
           </Button>
 
-          {/* Analysis Results */}
           {analysis && (
             <Card className="mt-6">
               <CardHeader>
@@ -263,24 +254,22 @@ export function AISymptomChecker() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                {/* Urgency Alert */}
                 <Alert className={
-                  analysis.severity === 'critical' 
-                    ? 'border-red-200 bg-red-50' 
+                  analysis.severity === 'critical'
+                    ? 'border-red-200 bg-red-50'
                     : analysis.severity === 'medium'
                     ? 'border-yellow-200 bg-yellow-50'
                     : 'border-green-200 bg-green-50'
                 }>
                   <AlertTriangle className="h-4 w-4" />
                   <AlertTitle>
-                    {analysis.severity === 'critical' ? t('urgentMedicalAttention') : 
-                     analysis.severity === 'medium' ? t('monitorClosely') : 
+                    {analysis.severity === 'critical' ? t('urgentMedicalAttention') :
+                     analysis.severity === 'medium' ? t('monitorClosely') :
                      t('selfCareRecommended')}
                   </AlertTitle>
                   <AlertDescription>{analysis.urgency}</AlertDescription>
                 </Alert>
 
-                {/* Suggestions */}
                 <div>
                   <h4 className="font-medium mb-2">{t('recommendations')}</h4>
                   <ul className="space-y-1">
@@ -293,17 +282,16 @@ export function AISymptomChecker() {
                   </ul>
                 </div>
 
-                {/* Action Buttons */}
                 {analysis.shouldSeeDoctor && (
                   <div className="pt-2">
                     <Separator className="mb-4" />
                     <div className="flex gap-3">
-                      <Button 
+                      <Button
                         className="flex-1"
                         onClick={() => {
                           setIsOpen(false);
                           // Navigate to appointments page
-                          window.location.href = '/appointments';
+                          window.location.href = '/patient/appointments';
                         }}
                       >
                         <Calendar className="h-4 w-4 mr-2" />

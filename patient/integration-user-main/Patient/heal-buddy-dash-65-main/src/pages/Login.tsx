@@ -189,7 +189,7 @@ export default function Login() {
               <p>
                 Don't have an account?{" "}
                 <button 
-                  onClick={() => window.location.href = '/signup'}
+                  onClick={() => window.location.href = '/patient/signup'}
                   className="text-primary hover:underline font-medium"
                 >
                   Create an account

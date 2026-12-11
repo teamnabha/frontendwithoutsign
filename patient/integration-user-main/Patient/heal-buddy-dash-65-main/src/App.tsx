@@ -63,7 +63,7 @@ const App = () => (
       <Sonner />
       <AuthProvider>
         <LanguageProvider>
-          <BrowserRouter>
+          <BrowserRouter basename="/patient">
             <AppContent />
           </BrowserRouter>
         </LanguageProvider>

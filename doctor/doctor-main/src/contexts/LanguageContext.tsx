@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
-export type Language = 'english' | 'hindi' | 'punjabi' | 'telugu';
+export type Language = 'en' | 'hi' | 'pa' | 'te';
 
 interface LanguageContextType {
   language: Language;
@@ -9,7 +9,7 @@ interface LanguageContextType {
 }
 
 const translations = {
-  english: {
+  en: {
     // Navigation & Common
     dashboard: "Dashboard",
     profile: "Profile",
@@ -135,7 +135,7 @@ const translations = {
     welcomeBackToSwasthLink: "Welcome back to SwasthLink"
   },
   
-  hindi: {
+  hi: {
     // Navigation & Common
     dashboard: "डैशबोर्ड",
     profile: "प्रोफाइल",
@@ -216,7 +216,7 @@ const translations = {
     welcomeBackToSwasthLink: "SwasthLink में वापस स्वागत है"
   },
   
-  punjabi: {
+  pa: {
     // Navigation & Common
     dashboard: "ਡੈਸ਼ਬੋਰਡ",
     profile: "ਪ੍ਰੋਫਾਈਲ",
@@ -297,7 +297,7 @@ const translations = {
     welcomeBackToSwasthLink: "SwasthLink ਵਿੱਚ ਵਾਪਸ ਜੀ ਆਇਆਂ ਨੂੰ"
   },
   
-  telugu: {
+  te: {
     // Navigation & Common
     dashboard: "డ్యాష్‌బోర్డ్",
     profile: "ప్రొఫైల్",
@@ -384,7 +384,7 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [language, setLanguageState] = useState<Language>(() => {
     const savedLanguage = localStorage.getItem("doctorLanguage");
-    return (savedLanguage as Language) || 'english';
+    return (savedLanguage as Language) || 'en';
   });
 
   const setLanguage = (lang: Language) => {

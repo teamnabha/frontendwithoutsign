@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { 
   Calendar, 
   FileText, 
@@ -19,6 +20,7 @@ import {
 
 const Dashboard = () => {
   const navigate = useNavigate();
+  const { language, setLanguage } = useLanguage();
   const stats = [
     {
       value: "3",
@@ -152,12 +154,15 @@ const Dashboard = () => {
 
             <div className="flex items-center gap-4">
               {/* Language Selector */}
-              <Select defaultValue="english">
-                <SelectTrigger className="w-32">
+              <Select value={language} onValueChange={setLanguage}>
+                <SelectTrigger className="w-[120px]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="english">🇺🇸 English</SelectItem>
+                  <SelectItem value="en">🇺🇸 English</SelectItem>
+                  <SelectItem value="hi">🇮🇳 हिंदी</SelectItem>
+                  <SelectItem value="pa">🇮🇳 ਪੰਜਾਬੀ</SelectItem>
+                  <SelectItem value="te">🇮🇳 తెలుగు</SelectItem>
                 </SelectContent>
               </Select>
 

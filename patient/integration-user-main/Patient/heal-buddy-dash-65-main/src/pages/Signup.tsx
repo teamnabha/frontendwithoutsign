@@ -73,9 +73,8 @@ export default function Signup() {
   };
 
   const switchToLogin = () => {
-    window.location.href = '/';
-  };
-
+  window.location.href = '/patient/';
+};
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-medical-light via-background to-medical-accent p-4">
       <Card className="w-full max-w-md shadow-2xl border-0">
