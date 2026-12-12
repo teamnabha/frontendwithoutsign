@@ -15,25 +15,35 @@ import {
   Loader2,
   Sparkles,
 } from "lucide-react";
+
 import { useLanguage } from "@/contexts/LanguageContext";
 import { VoiceInput } from "@/components/VoiceInput";
 import { useTextToSpeech } from "@/hooks/useTextToSpeech";
 import { SymptomLanguageSelector } from "@/components/SymptomLanguageSelector";
-import { detectSymptomFromVoice, getSymptomTranslation } from "@/lib/symptomTranslations";
+import {
+  detectSymptomFromVoice,
+  getSymptomTranslation,
+} from "@/lib/symptomTranslations";
 import { supabase } from "@/lib/supabase";
 
 const symptoms = [
-  { id: "fever", label: "Fever", description: "Body temperature above normal" },
-  { id: "stomach-pain", label: "Stomach Pain", description: "Abdominal discomfort or pain" },
-  { id: "cold", label: "Cold Symptoms", description: "Runny nose, congestion" },
-  { id: "cough", label: "Cough", description: "Persistent coughing" },
-  { id: "body-pain", label: "Body Aches", description: "General muscle or joint pain" },
-  { id: "headache", label: "Headache", description: "Head or facial pain" },
-  { id: "nausea", label: "Nausea", description: "Feeling of sickness or urge to vomit" },
-  { id: "fatigue", label: "Fatigue", description: "Extreme tiredness or exhaustion" },
+  { id: "fever", label: "Fever" },
+  { id: "stomach-pain", label: "Stomach Pain" },
+  { id: "cold", label: "Cold Symptoms" },
+  { id: "cough", label: "Cough" },
+  { id: "body-pain", label: "Body Aches" },
+  { id: "headache", label: "Headache" },
+  { id: "nausea", label: "Nausea" },
+  { id: "fatigue", label: "Fatigue" },
 ];
 
 type Screen = "landing" | "symptoms" | "results";
+
+type Recommendation = {
+  recommendedSpecialty: string;
+  urgency: "routine" | "soon" | "emergency";
+  consultationSuggested: boolean;
+};
 
 export default function AISymptomChecker() {
   const [currentScreen, setCurrentScreen] = useState<Screen>("landing");
@@ -45,11 +55,23 @@ export default function AISymptomChecker() {
   const [duration, setDuration] = useState("");
   const [additionalInfo, setAdditionalInfo] = useState("");
   const [aiReply, setAiReply] = useState("");
+  const [recommendation, setRecommendation] =
+    useState<Recommendation | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
   const { t, language } = useLanguage();
-  const { isPlaying, speak, stop, isSupported: ttsSupported } = useTextToSpeech();
+
+  const {
+    isPlaying,
+    speak,
+    stop,
+    isSupported: ttsSupported,
+  } = useTextToSpeech();
+
+  const lang = String(language).toLowerCase() as "en" | "hi" | "te" | "pa";
+
+  const tr = (key: string) => getSymptomTranslation(key, lang);
 
   const handleSymptomToggle = (symptomId: string) => {
     setSelectedSymptoms((prev) =>
@@ -74,7 +96,7 @@ export default function AISymptomChecker() {
   };
 
   const handleVoiceResult = (text: string) => {
-    const detected = detectSymptomFromVoice(text, language as any);
+    const detected = detectSymptomFromVoice(text, lang);
 
     if (detected.length > 0) {
       setSelectedSymptoms((prev) => [
@@ -102,13 +124,14 @@ export default function AISymptomChecker() {
     ];
 
     if (symptomNames.length === 0) {
-      setErrorMessage("Please select or enter at least one symptom.");
+      setErrorMessage(tr("selectAtLeastOneSymptom"));
       return;
     }
 
     setLoading(true);
     setErrorMessage("");
     setAiReply("");
+    setRecommendation(null);
     setCurrentScreen("results");
 
     try {
@@ -119,6 +142,13 @@ export default function AISymptomChecker() {
             symptoms: symptomNames.join(", "),
             duration,
             additionalInfo,
+            language:
+              ({
+                en: "English",
+                hi: "Hindi",
+                pa: "Punjabi",
+                te: "Telugu",
+              } as Record<string, string>)[lang] || "English",
           },
         }
       );
@@ -130,15 +160,29 @@ export default function AISymptomChecker() {
       }
 
       if (!data?.success || !data?.reply) {
-        throw new Error(data?.error || "The AI assistant returned no response.");
+        throw new Error(
+          data?.error || "The AI assistant returned no response."
+        );
       }
 
       setAiReply(data.reply);
+
+      if (
+        data.recommendation &&
+        typeof data.recommendation.recommendedSpecialty === "string" &&
+        ["routine", "soon", "emergency"].includes(
+          data.recommendation.urgency
+        )
+      ) {
+        setRecommendation(data.recommendation);
+      } else {
+        setRecommendation(null);
+      }
     } catch (error: any) {
       console.error("Symptom assistant error:", error);
+
       setErrorMessage(
-        error?.message ||
-          "Unable to analyse your symptoms. Please try again."
+        error?.message || tr("unableToAnalyze")
       );
     } finally {
       setLoading(false);
@@ -146,6 +190,7 @@ export default function AISymptomChecker() {
   };
 
   const resetChecker = (screen: Screen) => {
+    stop();
     setSelectedSymptoms([]);
     setCustomSymptoms([]);
     setCustomSymptomInput("");
@@ -154,6 +199,7 @@ export default function AISymptomChecker() {
     setDuration("");
     setAdditionalInfo("");
     setAiReply("");
+    setRecommendation(null);
     setErrorMessage("");
     setCurrentScreen(screen);
   };
@@ -165,20 +211,18 @@ export default function AISymptomChecker() {
           <div className="flex items-center justify-center mb-4">
             <Stethoscope className="w-12 h-12 mr-4" />
             <h1 className="text-4xl md:text-6xl font-bold">
-              {t("aiSymptomChecker")}
+              {tr("title")}
             </h1>
           </div>
 
           <p className="text-xl md:text-2xl text-white/90 max-w-2xl mx-auto">
-            {getSymptomTranslation("subtitle", language as any)}
+            {tr("subtitle")}
           </p>
 
           <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 max-w-md mx-auto">
             <div className="flex items-center text-yellow-200">
               <AlertTriangle className="w-5 h-5 mr-2 shrink-0" />
-              <p className="text-sm">
-                {getSymptomTranslation("disclaimer", language as any)}
-              </p>
+              <p className="text-sm">{tr("disclaimer")}</p>
             </div>
           </div>
 
@@ -193,7 +237,7 @@ export default function AISymptomChecker() {
             className="bg-white text-primary hover:bg-white/90 text-lg px-8 py-6 shadow-lg"
             onClick={() => setCurrentScreen("symptoms")}
           >
-            {getSymptomTranslation("startButton", language as any)}
+            {tr("startButton")}
           </Button>
         </div>
       </div>
@@ -205,9 +249,12 @@ export default function AISymptomChecker() {
       <div className="max-w-4xl mx-auto">
         <div className="mb-6">
           <div className="flex items-center justify-between mb-4">
-            <Button variant="ghost" onClick={() => setCurrentScreen("landing")}>
+            <Button
+              variant="ghost"
+              onClick={() => setCurrentScreen("landing")}
+            >
               <ArrowLeft className="w-4 h-4 mr-2" />
-              {getSymptomTranslation("back", language as any)}
+              {tr("back")}
             </Button>
 
             <SymptomLanguageSelector
@@ -217,10 +264,11 @@ export default function AISymptomChecker() {
           </div>
 
           <h1 className="text-3xl font-bold text-foreground mb-2">
-            {getSymptomTranslation("selectSymptoms", language as any)}
+            {tr("selectSymptoms")}
           </h1>
+
           <p className="text-muted-foreground">
-            {getSymptomTranslation("selectSymptomsDesc", language as any)}
+            {tr("selectSymptomsDesc")}
           </p>
         </div>
 
@@ -240,7 +288,9 @@ export default function AISymptomChecker() {
                     <Checkbox
                       id={symptom.id}
                       checked={selectedSymptoms.includes(symptom.id)}
-                      onCheckedChange={() => handleSymptomToggle(symptom.id)}
+                      onCheckedChange={() =>
+                        handleSymptomToggle(symptom.id)
+                      }
                     />
 
                     <div className="flex-1">
@@ -248,23 +298,17 @@ export default function AISymptomChecker() {
                         htmlFor={symptom.id}
                         className="font-semibold text-card-foreground cursor-pointer"
                       >
-                        {getSymptomTranslation(
-                          `symptoms.${symptom.id}.label`,
-                          language as any
-                        ) || symptom.label}
+                        {tr(`symptoms.${symptom.id}.label`)}
                       </label>
 
                       {isVoiceDetected && (
                         <span className="ml-2 text-xs bg-primary text-primary-foreground px-2 py-1 rounded-full">
-                          {getSymptomTranslation("voiceDetected", language as any)}
+                          {tr("voiceDetected")}
                         </span>
                       )}
 
                       <p className="text-sm text-muted-foreground mt-1">
-                        {getSymptomTranslation(
-                          `symptoms.${symptom.id}.description`,
-                          language as any
-                        ) || symptom.description}
+                        {tr(`symptoms.${symptom.id}.description`)}
                       </p>
                     </div>
                   </div>
@@ -277,14 +321,15 @@ export default function AISymptomChecker() {
         <Card className="shadow-card mb-6">
           <CardHeader>
             <CardTitle className="flex items-center justify-between">
-              <span>{getSymptomTranslation("addCustomSymptom", language as any)}</span>
+              <span>{tr("addCustomSymptom")}</span>
+
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => setShowCustomInput((prev) => !prev)}
               >
                 <Plus className="w-4 h-4 mr-1" />
-                Add
+                {tr("add")}
               </Button>
             </CardTitle>
           </CardHeader>
@@ -294,12 +339,11 @@ export default function AISymptomChecker() {
               <div className="space-y-3 mb-4">
                 <div className="flex gap-2">
                   <Input
-                    placeholder={getSymptomTranslation(
-                      "customSymptomPlaceholder",
-                      language as any
-                    )}
+                    placeholder={tr("customSymptomPlaceholder")}
                     value={customSymptomInput}
-                    onChange={(e) => setCustomSymptomInput(e.target.value)}
+                    onChange={(e) =>
+                      setCustomSymptomInput(e.target.value)
+                    }
                     onKeyDown={(e) => {
                       if (e.key === "Enter") handleAddCustomSymptom();
                     }}
@@ -311,7 +355,7 @@ export default function AISymptomChecker() {
                     onClick={handleAddCustomSymptom}
                     disabled={!customSymptomInput.trim()}
                   >
-                    Add
+                    {tr("add")}
                   </Button>
                 </div>
               </div>
@@ -325,6 +369,7 @@ export default function AISymptomChecker() {
                     className="flex items-center bg-primary/10 text-primary px-3 py-1 rounded-full text-sm"
                   >
                     <span>{symptom}</span>
+
                     <Button
                       variant="ghost"
                       size="sm"
@@ -342,15 +387,17 @@ export default function AISymptomChecker() {
 
         <Card className="shadow-card mb-6">
           <CardHeader>
-            <CardTitle>Tell us a little more</CardTitle>
+            <CardTitle>{tr("tellUsMore")}</CardTitle>
           </CardHeader>
+
           <CardContent className="space-y-4">
             <div>
               <label className="text-sm font-medium block mb-2">
-                How long have you had these symptoms?
+                {tr("durationQuestion")}
               </label>
+
               <Input
-                placeholder="For example: 2 days, since yesterday"
+                placeholder={tr("durationPlaceholder")}
                 value={duration}
                 onChange={(e) => setDuration(e.target.value)}
                 maxLength={200}
@@ -359,11 +406,12 @@ export default function AISymptomChecker() {
 
             <div>
               <label className="text-sm font-medium block mb-2">
-                Any other relevant information? (Optional)
+                {tr("additionalInfoLabel")}
               </label>
+
               <textarea
                 className="w-full min-h-24 rounded-md border border-input bg-background px-3 py-2 text-sm"
-                placeholder="For example: symptoms are getting worse, or I have difficulty sleeping..."
+                placeholder={tr("additionalInfoPlaceholder")}
                 value={additionalInfo}
                 onChange={(e) => setAdditionalInfo(e.target.value)}
                 maxLength={1000}
@@ -373,7 +421,9 @@ export default function AISymptomChecker() {
         </Card>
 
         {errorMessage && (
-          <p className="text-sm text-red-600 mb-4">{errorMessage}</p>
+          <p className="text-sm text-red-600 mb-4">
+            {errorMessage}
+          </p>
         )}
 
         <div className="text-center">
@@ -382,12 +432,15 @@ export default function AISymptomChecker() {
             onClick={analyzeSymptoms}
             disabled={
               loading ||
-              (selectedSymptoms.length === 0 && customSymptoms.length === 0)
+              (selectedSymptoms.length === 0 &&
+                customSymptoms.length === 0)
             }
             className="bg-primary hover:bg-primary/90 px-8"
           >
             <Sparkles className="w-4 h-4 mr-2" />
-            Analyse with AI ({selectedSymptoms.length + customSymptoms.length})
+            {tr("analyzeWithAI")} (
+              {selectedSymptoms.length + customSymptoms.length}
+            )
           </Button>
         </div>
       </div>
@@ -404,7 +457,7 @@ export default function AISymptomChecker() {
             disabled={loading}
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Back
+            {tr("back")}
           </Button>
 
           <SymptomLanguageSelector
@@ -414,20 +467,22 @@ export default function AISymptomChecker() {
         </div>
 
         <h1 className="text-3xl font-bold mb-2">
-          AI Symptom Assessment
+          {tr("assessmentTitle")}
         </h1>
+
         <p className="text-muted-foreground mb-6">
-          Your symptoms have been sent to the AI assistant for general health
-          guidance.
+          {tr("assessmentDescription")}
         </p>
 
         {loading && (
           <Card className="mb-6">
             <CardContent className="p-8 text-center">
               <Loader2 className="w-10 h-10 animate-spin mx-auto mb-4 text-primary" />
-              <p className="font-medium">Gemini AI is reviewing your symptoms...</p>
+
+              <p className="font-medium">{tr("aiReviewing")}</p>
+
               <p className="text-sm text-muted-foreground mt-2">
-                This may take a few moments.
+                {tr("waitMessage")}
               </p>
             </CardContent>
           </Card>
@@ -438,14 +493,66 @@ export default function AISymptomChecker() {
             <CardContent className="p-6">
               <div className="flex items-start gap-3 text-red-700">
                 <AlertTriangle className="w-5 h-5 shrink-0 mt-1" />
+
                 <div>
-                  <p className="font-semibold">Unable to get AI analysis</p>
+                  <p className="font-semibold">
+                    {tr("analysisErrorTitle")}
+                  </p>
+
                   <p className="text-sm mt-1">{errorMessage}</p>
                 </div>
               </div>
+
               <Button className="mt-4" onClick={analyzeSymptoms}>
-                Try again
+                {tr("tryAgain")}
               </Button>
+            </CardContent>
+          </Card>
+        )}
+
+        {recommendation && !loading && (
+          <Card className="shadow-card mb-6 border-primary/30">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Stethoscope className="w-5 h-5 text-primary" />
+                Recommended Consultation
+              </CardTitle>
+            </CardHeader>
+
+            <CardContent className="space-y-3">
+              <div>
+                <p className="text-sm text-muted-foreground">
+                  Suggested medical specialty
+                </p>
+
+                <p className="text-lg font-semibold">
+                  {recommendation.recommendedSpecialty}
+                </p>
+              </div>
+
+              <div>
+                <p className="text-sm text-muted-foreground">
+                  Suggested urgency
+                </p>
+
+                <span
+                  className={`inline-block px-3 py-1 rounded-full text-sm font-medium ${
+                    recommendation.urgency === "emergency"
+                      ? "bg-red-100 text-red-700"
+                      : recommendation.urgency === "soon"
+                      ? "bg-orange-100 text-orange-700"
+                      : "bg-green-100 text-green-700"
+                  }`}
+                >
+                  {recommendation.urgency.toUpperCase()}
+                </span>
+              </div>
+
+              {recommendation.urgency === "emergency" && (
+                <div className="p-3 rounded-md bg-red-50 text-red-700 text-sm">
+                  Seek immediate emergency medical care. Do not wait for an online appointment.
+                </div>
+              )}
             </CardContent>
           </Card>
         )}
@@ -456,7 +563,7 @@ export default function AISymptomChecker() {
               <CardTitle className="flex items-center justify-between">
                 <span className="flex items-center gap-2">
                   <Sparkles className="w-5 h-5 text-primary" />
-                  Gemini AI Assessment
+                  {tr("assessmentTitle")}
                 </span>
 
                 {ttsSupported && (
@@ -492,28 +599,26 @@ export default function AISymptomChecker() {
         <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
           <div className="flex items-start">
             <AlertTriangle className="w-5 h-5 text-yellow-600 mr-2 mt-0.5 shrink-0" />
+
             <div>
               <h3 className="font-semibold text-yellow-800 mb-1">
-                Important medical notice
+                {tr("medicalNoticeTitle")}
               </h3>
+
               <p className="text-yellow-700 text-sm">
-                This AI assessment is for general information only. It is not
-                a medical diagnosis and cannot replace examination by a
-                qualified healthcare professional. If you think you may be
-                experiencing a medical emergency, seek emergency care
-                immediately.
+                {tr("medicalNoticeText")}
               </p>
             </div>
           </div>
         </div>
 
-        <div className="text-center space-x-3">
+        <div className="text-center flex flex-wrap justify-center gap-3">
           <Button
             variant="outline"
             onClick={() => resetChecker("symptoms")}
             disabled={loading}
           >
-            Check different symptoms
+            {tr("checkDifferentSymptoms")}
           </Button>
 
           <Button
@@ -521,7 +626,7 @@ export default function AISymptomChecker() {
             disabled={loading}
             className="bg-primary"
           >
-            Start over
+            {tr("startOver")}
           </Button>
         </div>
       </div>

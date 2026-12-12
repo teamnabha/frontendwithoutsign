@@ -12,7 +12,7 @@ import Prescriptions from "./pages/Prescriptions";
 import Profile from "./pages/Profile";
 import Settings from "./pages/Settings";
 import NotFound from "./pages/NotFound";
-
+import VideoConsultation from "./pages/VideoConsultation";
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -32,6 +32,10 @@ const App = () => (
           <Route path="/settings" element={<Settings />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
+          <Route
+  path="/video-consultation/:appointmentId"
+  element={<VideoConsultation />}
+/>
         </Routes>
         </BrowserRouter>
       </TooltipProvider>

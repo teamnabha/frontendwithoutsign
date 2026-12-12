@@ -16,3 +16,13 @@ server-old-backup.js
 .env
 .env.*
 !.env.example
+
+# Temporary and editor files
+.vscode/
+supabase/.temp/
+
+# Backup files
+**/*.backup.ts
+
+# Local testing files
+patient/integration-user-main/Flashcards/flash-swipe-glow-51-main/test-telugu.html

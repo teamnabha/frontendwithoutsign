@@ -1,314 +1,400 @@
-export type Language = 'en' | 'hi' | 'te' | 'pa';
 
-export const languages = {
-  en: 'English',
-  hi: 'हिंदी',
-  te: 'తెలుగు',
-  pa: 'ਪੰਜਾਬੀ'
+export type Language = "en" | "hi" | "te" | "pa";
+
+export const languages: Record<Language, string> = {
+  en: "English",
+  hi: "हिंदी",
+  te: "తెలుగు",
+  pa: "ਪੰਜਾਬੀ",
 };
 
-// Voice recognition mapping for symptoms in all languages
-export const voiceSymptomMapping = {
+export const voiceSymptomMapping: Record<
+  Language,
+  Record<string, string[]>
+> = {
   en: {
-    'fever': ['fever', 'high temperature', 'hot', 'burning up', 'feverish'],
-    'cold': ['cold', 'runny nose', 'stuffy nose', 'congestion', 'sniffles', 'blocked nose'],
-    'cough': ['cough', 'coughing', 'persistent cough', 'dry cough', 'wet cough'],
-    'body-pain': ['body pain', 'body ache', 'muscle pain', 'joint pain', 'aches', 'back pain', 'backache'],
-    'headache': ['headache', 'head pain', 'migraine', 'head ache'],
-    'stomach-pain': ['stomach pain', 'belly pain', 'tummy ache', 'abdominal pain', 'stomach ache'],
-    'nausea': ['nausea', 'feeling sick', 'queasy', 'want to vomit', 'feel like throwing up'],
-    'fatigue': ['fatigue', 'tired', 'exhausted', 'weakness', 'feeling weak', 'no energy']
+    fever: ["fever", "temperature", "hot body"],
+    "stomach-pain": ["stomach pain", "stomach ache", "abdominal pain"],
+    cold: ["cold", "runny nose", "blocked nose", "sneezing"],
+    cough: ["cough", "coughing"],
+    "body-pain": ["body pain", "body ache", "muscle pain"],
+    headache: ["headache", "head pain"],
+    nausea: ["nausea", "vomiting", "feeling sick"],
+    fatigue: ["fatigue", "tired", "weakness", "exhaustion"],
   },
   hi: {
-    'fever': ['बुखार', 'तेज बुखार', 'गर्मी', 'जलन'],
-    'cold': ['सर्दी', 'जुकाम', 'नाक बंद', 'नाक बहना', 'जुकाम के लक्षण'],
-    'cough': ['खांसी', 'सूखी खांसी', 'कफ वाली खांसी', 'लगातार खांसी'],
-    'body-pain': ['शरीर दर्द', 'बदन दर्द', 'मांसपेशियों में दर्द', 'जोड़ों का दर्द', 'पीठ दर्द'],
-    'headache': ['सिरदर्द', 'सिर में दर्द', 'माइग्रेन', 'सिर की पीड़ा'],
-    'stomach-pain': ['पेट दर्द', 'पेट में दर्द', 'पेट की तकलीफ', 'उदर दर्द'],
-    'nausea': ['मतली', 'जी मिचलाना', 'उल्टी आना', 'बेचैनी'],
-    'fatigue': ['थकान', 'कमजोरी', 'सुस्ती', 'थकावट', 'ताकत नहीं']
+    fever: ["बुखार", "तेज बुखार", "तापमान"],
+    "stomach-pain": ["पेट दर्द", "पेट में दर्द", "पेट की तकलीफ"],
+    cold: ["सर्दी", "नाक बहना", "छींक", "नाक बंद"],
+    cough: ["खांसी", "खाँसी"],
+    "body-pain": ["शरीर में दर्द", "बदन दर्द", "मांसपेशियों में दर्द"],
+    headache: ["सिर दर्द", "सिर में दर्द"],
+    nausea: ["जी मिचलाना", "उल्टी", "मतली"],
+    fatigue: ["थकान", "कमजोरी", "थका हुआ"],
   },
   te: {
-    'fever': ['జ్వరం', 'వేడిమిన', 'తాపం', 'వేడుక'],
-    'cold': ['జలుబు', 'ముక్కు కారడం', 'ముక్కు మూసుకోవడం', 'జలుబు లక్షణాలు'],
-    'cough': ['దగ్గు', 'దగ్గు రావడం', 'ఎక్కువ దగ్గు', 'ఎండు దగ్గు'],
-    'body-pain': ['శరీర నొప్పి', 'కండరాల నొప్పి', 'కీళ్ల నొప్పి', 'వెన్ను నొప్పి', 'బాధ'],
-    'headache': ['తలనొప్పి', 'తల బాధ', 'మైగ్రేన్', 'తల వేదన'],
-    'stomach-pain': ['కడుపు నొప్పి', 'కడుపు బాధ', 'పొత్తికడుపు నొప్పి', 'కడుపు వేదన'],
-    'nausea': ['వాంతులు', 'వాంతి అనిపించడం', 'మత్తు', 'అసౌకర్యం'],
-    'fatigue': ['అలసట', 'బలహీనత', 'శక్తిలేకపోవడం', 'కృంగిపోవడం']
+    fever: ["జ్వరం", "ఒళ్ళు వేడిగా ఉంది", "వేడి"],
+    "stomach-pain": ["కడుపు నొప్పి", "పొట్ట నొప్పి", "కడుపులో నొప్పి"],
+    cold: ["జలుబు", "ముక్కు కారడం", "తుమ్ములు", "ముక్కు దిబ్బడ"],
+    cough: ["దగ్గు", "దగ్గుతున్నాను"],
+    "body-pain": ["ఒళ్ళు నొప్పులు", "శరీర నొప్పులు", "కండరాల నొప్పి"],
+    headache: ["తలనొప్పి", "తల నొప్పి"],
+    nausea: ["వాంతి", "వాంతులు", "వికారం"],
+    fatigue: ["అలసట", "నీరసం", "బలహీనత", "చాలా అలసిపోయాను"],
   },
   pa: {
-    'fever': ['ਬੁਖ਼ਾਰ', 'ਤੇਜ਼ ਬੁਖ਼ਾਰ', 'ਗਰਮੀ', 'ਤਪਿਸ਼'],
-    'cold': ['ਜ਼ੁਕਾਮ', 'ਨੱਕ ਵਗਣਾ', 'ਨੱਕ ਬੰਦ', 'ਸਰਦੀ ਦੇ ਲੱਛਣ'],
-    'cough': ['ਖੰਘ', 'ਸੁੱਕੀ ਖੰਘ', 'ਕਫ਼ ਵਾਲੀ ਖੰਘ', 'ਲਗਾਤਾਰ ਖੰਘ'],
-    'body-pain': ['ਸਰੀਰ ਦਰਦ', 'ਮਾਸਪੇਸ਼ੀਆਂ ਦਾ ਦਰਦ', 'ਜੋੜਾਂ ਦਾ ਦਰਦ', 'ਪਿੱਠ ਦਰਦ'],
-    'headache': ['ਸਿਰ ਦਰਦ', 'ਸਿਰ ਵਿੱਚ ਦਰਦ', 'ਮਾਈਗਰੇਨ', 'ਸਿਰ ਦੀ ਪੀੜ'],
-    'stomach-pain': ['ਪੇਟ ਦਰਦ', 'ਪੇਟ ਵਿੱਚ ਦਰਦ', 'ਢਿੱਡ ਦਰਦ', 'ਪੇਟ ਦੀ ਤਕਲੀਫ਼'],
-    'nausea': ['ਮਤਲੀ', 'ਜੀ ਮਿਚਲਾਉਣਾ', 'ਉਲਟੀ ਆਉਣੀ', 'ਬੇਚੈਨੀ'],
-    'fatigue': ['ਥਕਾਵਟ', 'ਕਮਜ਼ੋਰੀ', 'ਸੁਸਤੀ', 'ਤਾਕਤ ਨਾ ਹੋਣਾ']
-  }
+    fever: ["ਬੁਖਾਰ", "ਤੇਜ਼ ਬੁਖਾਰ", "ਤਾਪਮਾਨ"],
+    "stomach-pain": ["ਪੇਟ ਦਰਦ", "ਪੇਟ ਵਿੱਚ ਦਰਦ"],
+    cold: ["ਜ਼ੁਕਾਮ", "ਨੱਕ ਵਗਣਾ", "ਛਿੱਕਾਂ", "ਨੱਕ ਬੰਦ"],
+    cough: ["ਖੰਘ", "ਖੰਘਣਾ"],
+    "body-pain": ["ਸਰੀਰ ਵਿੱਚ ਦਰਦ", "ਮਾਸਪੇਸ਼ੀਆਂ ਵਿੱਚ ਦਰਦ"],
+    headache: ["ਸਿਰ ਦਰਦ", "ਸਿਰ ਵਿੱਚ ਦਰਦ"],
+    nausea: ["ਮਤਲੀ", "ਉਲਟੀ", "ਜੀ ਕੱਚਾ ਹੋਣਾ"],
+    fatigue: ["ਥਕਾਵਟ", "ਕਮਜ਼ੋਰੀ", "ਥੱਕਿਆ ਹੋਇਆ"],
+  },
 };
 
-// Function to detect symptom from voice input
-export const detectSymptomFromVoice = (voiceText: string, language: Language): string[] => {
+export const detectSymptomFromVoice = (
+  voiceText: string,
+  language: Language
+): string[] => {
   const detectedSymptoms: string[] = [];
   const lowerVoiceText = voiceText.toLowerCase();
+
   const mapping = voiceSymptomMapping[language] || voiceSymptomMapping.en;
-  
+
   Object.entries(mapping).forEach(([symptomId, keywords]) => {
-    const found = keywords.some(keyword => 
+    const found = keywords.some((keyword) =>
       lowerVoiceText.includes(keyword.toLowerCase())
     );
+
     if (found) {
       detectedSymptoms.push(symptomId);
     }
   });
-  
+
   return detectedSymptoms;
 };
 
-// Global state for current language
-let currentLanguage: Language = 'en';
+let currentLanguage: Language = "en";
 
 export const setCurrentLanguage = (lang: Language) => {
   currentLanguage = lang;
 };
 
-export const getCurrentLanguage = (): Language => {
-  return currentLanguage;
-};
+export const getCurrentLanguage = (): Language => currentLanguage;
 
-const translations = {
+const translations: Record<Language, Record<string, any>> = {
   en: {
     title: "AI Symptom Checker",
-    subtitle: "Get AI-powered insights about your symptoms. Answer a few questions and receive preliminary guidance for your health concerns.",
-    disclaimer: "This tool is for informational purposes only and not a substitute for professional medical advice.",
-    startButton: "Start AI Symptom Checker",
-    selectLanguage: "Select Language",
+    subtitle: "Understand your symptoms with AI-powered health guidance",
+    disclaimer: "This tool provides general health information, not a medical diagnosis.",
+    startButton: "Get Started",
+    selectLanguage: "Select your language",
     selectSymptoms: "Select Your Symptoms",
-    selectSymptomsDesc: "Choose all symptoms that apply to your current condition.",
-    addCustomSymptom: "Add Custom Symptom",
-    customSymptomPlaceholder: "Describe your symptom...",
-    addSymptom: "Add Symptom",
+    selectSymptomsDesc: "Choose all the symptoms you are currently experiencing.",
+    addCustomSymptom: "Add a custom symptom",
+    customSymptomPlaceholder: "Enter another symptom",
+    addSymptom: "Add",
+    add: "Add",
     analyzeSymptoms: "Analyze Symptoms",
+    analyzeWithAI: "Analyze with AI",
     back: "Back",
-    analysisResults: "Analysis Results",
-    analysisResultsDesc: "Based on your selected symptoms, here are potential conditions:",
+    analysisResults: "AI Symptom Assessment",
+    assessmentTitle: "AI Symptom Assessment",
+    analysisResultsDesc: "Your symptoms have been sent to the AI assistant for general health guidance.",
+    assessmentDescription: "Your symptoms have been sent to the AI assistant for general health guidance.",
     backToSymptoms: "Back to Symptoms",
-    match: "match",
-    matchedSymptoms: "Matched symptoms",
+    match: "Match",
+    matchedSymptoms: "Matched Symptoms",
     of: "of",
-    noResults: "No specific conditions match your selected symptoms. Consider consulting a healthcare provider for personalized advice.",
-    importantDisclaimer: "Important Disclaimer",
-    disclaimerText: "This AI symptom checker is for informational purposes only and should not replace professional medical advice. Please consult with a qualified healthcare provider for proper diagnosis and treatment.",
+    noResults: "No results found",
+    importantDisclaimer: "Important Medical Notice",
+    medicalNoticeTitle: "Important Medical Notice",
+    disclaimerText: "This information is for general guidance only and is not a substitute for professional medical advice, diagnosis, or treatment. If you experience severe symptoms or a medical emergency, seek immediate medical attention.",
+    medicalNoticeText: "This information is for general guidance only and is not a substitute for professional medical advice, diagnosis, or treatment. If you experience severe symptoms or a medical emergency, seek immediate medical attention.",
     checkDifferentSymptoms: "Check Different Symptoms",
     startOver: "Start Over",
-    voiceButton: "Voice Input",
+    voiceButton: "Speak Your Symptoms",
     listening: "Listening...",
     stopListening: "Stop Listening",
-    voiceDetected: "Voice Detected",
-    voiceTip: "Voice Tip:",
-    voiceTipText: "Try saying symptoms like \"I have fever and headache\" or \"My stomach hurts and I feel nauseous\" in your selected language.",
-    customSymptoms: "Custom Symptoms:",
-    includingCustomMatches: "Including",
-    customSymptomMatches: "custom symptom matches",
+    voiceDetected: "Detected Symptoms",
+    voiceTip: "Voice Input Tip",
+    voiceTipText: "Speak clearly and describe your symptoms.",
+    customSymptoms: "Custom Symptoms",
+    includingCustomMatches: "Including custom symptom matches",
+    customSymptomMatches: "Custom symptom matches",
+    tellUsMore: "Tell Us a Little More",
+    durationQuestion: "How long have you had these symptoms?",
+    durationPlaceholder: "For example: 2 days, since yesterday",
+    additionalInfoLabel: "Any Other Relevant Information? (Optional)",
+    additionalInfoPlaceholder: "For example: Symptoms are getting worse, or I have difficulty sleeping...",
+    aiReviewing: "AI is reviewing your symptoms...",
+    waitMessage: "This may take a few moments.",
+    analysisErrorTitle: "Unable to Get AI Analysis",
+    unableToAnalyze: "Unable to analyze your symptoms. Please try again.",
+    tryAgain: "Try Again",
+    selectAtLeastOneSymptom: "Please select at least one symptom.",
     symptoms: {
-      fever: { label: "Fever", description: "Body temperature above normal" },
-      "stomach-pain": { label: "Stomach Pain", description: "Abdominal discomfort or pain" },
-      cold: { label: "Cold Symptoms", description: "Runny nose, congestion" },
-      cough: { label: "Cough", description: "Persistent coughing" },
-      "body-pain": { label: "Body Aches", description: "General muscle or joint pain" },
-      headache: { label: "Headache", description: "Head or facial pain" },
-      nausea: { label: "Nausea", description: "Feeling of sickness or urge to vomit" },
-      fatigue: { label: "Fatigue", description: "Extreme tiredness or exhaustion" }
+      fever: {
+        label: "Fever",
+        description: "Body temperature above normal",
+      },
+      "stomach-pain": {
+        label: "Stomach Pain",
+        description: "Abdominal discomfort or pain",
+      },
+      cold: {
+        label: "Cold Symptoms",
+        description: "Runny nose, congestion",
+      },
+      cough: {
+        label: "Cough",
+        description: "Persistent coughing",
+      },
+      "body-pain": {
+        label: "Body Aches",
+        description: "General muscle or joint pain",
+      },
+      headache: {
+        label: "Headache",
+        description: "Head or facial pain",
+      },
+      nausea: {
+        label: "Nausea",
+        description: "Feeling of sickness or urge to vomit",
+      },
+      fatigue: {
+        label: "Fatigue",
+        description: "Extreme tiredness or exhaustion",
+      },
     },
     conditions: {
-      "common-cold": {
-        name: "Common Cold",
-        description: "A viral infection affecting the upper respiratory tract"
-      },
-      flu: {
-        name: "Influenza (Flu)",
-        description: "A viral infection that affects the respiratory system"
-      },
-      gastroenteritis: {
-        name: "Gastroenteritis",
-        description: "Inflammation of the stomach and intestines"
-      },
-      "viral-infection": {
-        name: "Viral Infection",
-        description: "General viral infection affecting the immune system"
-      }
-    }
+      "common-cold": "Common Cold",
+      flu: "Flu",
+      gastroenteritis: "Gastroenteritis",
+      "viral-infection": "Viral Infection",
+    },
   },
+
   hi: {
-    title: "एआई लक्षण जांचकर्ता",
-    subtitle: "अपने लक्षणों के बारे में एआई-संचालित जानकारी प्राप्त करें।",
-    disclaimer: "यह उपकरण केवल जानकारी के उद्देश्यों के लिए है।",
-    startButton: "एआई लक्षण जांचकर्ता शुरू करें",
-    selectLanguage: "भाषा चुनें",
+    title: "एआई लक्षण जाँच",
+    subtitle: "एआई की मदद से अपने लक्षणों के बारे में स्वास्थ्य संबंधी जानकारी प्राप्त करें",
+    disclaimer: "यह टूल सामान्य स्वास्थ्य जानकारी देता है, चिकित्सा निदान नहीं।",
+    startButton: "शुरू करें",
+    selectLanguage: "अपनी भाषा चुनें",
     selectSymptoms: "अपने लक्षण चुनें",
-    selectSymptomsDesc: "अपनी वर्तमान स्थिति पर लागू होने वाले सभी लक्षण चुनें।",
-    addCustomSymptom: "कस्टम लक्षण जोड़ें",
-    customSymptomPlaceholder: "अपने लक्षण का वर्णन करें...",
-    addSymptom: "लक्षण जोड़ें",
+    selectSymptomsDesc: "आपको अभी जो भी लक्षण महसूस हो रहे हैं, उन्हें चुनें।",
+    addCustomSymptom: "अन्य लक्षण जोड़ें",
+    customSymptomPlaceholder: "दूसरा लक्षण लिखें",
+    addSymptom: "जोड़ें",
+    add: "जोड़ें",
     analyzeSymptoms: "लक्षणों का विश्लेषण करें",
+    analyzeWithAI: "एआई से विश्लेषण करें",
     back: "वापस",
-    analysisResults: "विश्लेषण परिणाम",
-    analysisResultsDesc: "आपके चुने गए लक्षणों के आधार पर संभावित स्थितियां:",
-    backToSymptoms: "लक्षणों पर वापस जाएं",
-    match: "मैच",
-    matchedSymptoms: "मैच किए गए लक्षण",
-    of: "का",
-    noResults: "कोई विशिष्ट स्थिति मेल नहीं खाती।",
-    importantDisclaimer: "महत्वपूर्ण अस्वीकरण",
-    disclaimerText: "यह केवल जानकारी के उद्देश्यों के लिए है।",
-    checkDifferentSymptoms: "अलग लक्षण जांचें",
+    analysisResults: "एआई लक्षण मूल्यांकन",
+    assessmentTitle: "एआई लक्षण मूल्यांकन",
+    analysisResultsDesc: "आपके लक्षण सामान्य स्वास्थ्य जानकारी के लिए एआई सहायक को भेजे गए हैं।",
+    assessmentDescription: "आपके लक्षण सामान्य स्वास्थ्य जानकारी के लिए एआई सहायक को भेजे गए हैं।",
+    backToSymptoms: "लक्षणों पर वापस जाएँ",
+    match: "मिलान",
+    matchedSymptoms: "मिले हुए लक्षण",
+    of: "में से",
+    noResults: "कोई परिणाम नहीं मिला",
+    importantDisclaimer: "महत्वपूर्ण चिकित्सा सूचना",
+    medicalNoticeTitle: "महत्वपूर्ण चिकित्सा सूचना",
+    disclaimerText: "यह जानकारी केवल सामान्य मार्गदर्शन के लिए है। यह डॉक्टर की सलाह, निदान या उपचार का विकल्प नहीं है। गंभीर लक्षण या आपातकालीन स्थिति होने पर तुरंत चिकित्सा सहायता लें।",
+    medicalNoticeText: "यह जानकारी केवल सामान्य मार्गदर्शन के लिए है। यह डॉक्टर की सलाह, निदान या उपचार का विकल्प नहीं है। गंभीर लक्षण या आपातकालीन स्थिति होने पर तुरंत चिकित्सा सहायता लें।",
+    checkDifferentSymptoms: "अन्य लक्षण जाँचें",
     startOver: "फिर से शुरू करें",
-    voiceButton: "वॉइस इनपुट",
+    voiceButton: "अपने लक्षण बोलें",
     listening: "सुन रहा है...",
     stopListening: "सुनना बंद करें",
-    voiceDetected: "वॉइस से पहचाना गया",
-    voiceTip: "वॉइस टिप:",
-    voiceTipText: "\"मुझे बुखार और सिरदर्द है\" या \"मेरे पेट में दर्द है और मतली आ रही है\" जैसे लक्षण कहने की कोशिश करें।",
-    customSymptoms: "कस्टम लक्षण:",
-    includingCustomMatches: "शामिल है",
-    customSymptomMatches: "कस्टम लक्षण मैच",
+    voiceDetected: "पहचाने गए लक्षण",
+    voiceTip: "आवाज़ से जानकारी देने का सुझाव",
+    voiceTipText: "स्पष्ट रूप से बोलें और अपने लक्षण बताएँ।",
+    customSymptoms: "अन्य लक्षण",
+    includingCustomMatches: "अन्य लक्षणों का मिलान भी शामिल है",
+    customSymptomMatches: "अन्य लक्षणों का मिलान",
+    tellUsMore: "हमें थोड़ा और बताएँ",
+    durationQuestion: "आपको ये लक्षण कब से हैं?",
+    durationPlaceholder: "उदाहरण: 2 दिन से, कल से",
+    additionalInfoLabel: "क्या कोई अन्य ज़रूरी जानकारी है? (वैकल्पिक)",
+    additionalInfoPlaceholder: "उदाहरण: लक्षण बढ़ रहे हैं या मुझे सोने में परेशानी हो रही है...",
+    aiReviewing: "एआई आपके लक्षणों की जाँच कर रहा है...",
+    waitMessage: "इसमें कुछ क्षण लग सकते हैं।",
+    analysisErrorTitle: "एआई विश्लेषण प्राप्त नहीं हो सका",
+    unableToAnalyze: "आपके लक्षणों का विश्लेषण नहीं हो सका। कृपया फिर से कोशिश करें।",
+    tryAgain: "फिर से कोशिश करें",
+    selectAtLeastOneSymptom: "कृपया कम से कम एक लक्षण चुनें।",
     symptoms: {
-      fever: { label: "बुखार", description: "सामान्य से अधिक शरीर का तापमान" },
-      "stomach-pain": { label: "पेट दर्द", description: "पेट में असुविधा या दर्द" },
-      cold: { label: "सर्दी के लक्षण", description: "नाक बहना, बंद नाक" },
-      cough: { label: "खांसी", description: "लगातार खांसी" },
-      "body-pain": { label: "शरीर में दर्द", description: "सामान्य मांसपेशियों या जोड़ों में दर्द" },
+      fever: { label: "बुखार", description: "शरीर का सामान्य से अधिक गर्म होना" },
+      "stomach-pain": { label: "पेट दर्द", description: "पेट में असहजता या दर्द" },
+      cold: { label: "सर्दी के लक्षण", description: "नाक बहना या नाक बंद होना" },
+      cough: { label: "खाँसी", description: "लगातार खाँसी आना" },
+      "body-pain": { label: "शरीर में दर्द", description: "मांसपेशियों या जोड़ों में दर्द" },
       headache: { label: "सिरदर्द", description: "सिर या चेहरे में दर्द" },
-      nausea: { label: "मतली", description: "बीमारी की भावना या उल्टी का एहसास" },
-      fatigue: { label: "थकान", description: "अत्यधिक थकान या कमजोरी" }
+      nausea: { label: "जी मिचलाना", description: "उल्टी जैसा महसूस होना" },
+      fatigue: { label: "थकान", description: "बहुत अधिक थकान या कमजोरी" },
     },
     conditions: {
-      "common-cold": { name: "सामान्य सर्दी", description: "ऊपरी श्वसन पथ का वायरल संक्रमण" },
-      flu: { name: "इन्फ्लूएंजा (फ्लू)", description: "श्वसन प्रणाली का वायरल संक्रमण" },
-      gastroenteritis: { name: "गैस्ट्रोएंटेराइटिस", description: "पेट और आंतों की सूजन" },
-      migraine: { name: "माइग्रेन", description: "गंभीर सिरदर्द अक्सर मतली और प्रकाश संवेदनशीलता के साथ" },
-      "viral-infection": { name: "वायरल संक्रमण", description: "सामान्य वायरल संक्रमण" },
-      "food-poisoning": { name: "फूड पॉइजनिंग", description: "दूषित भोजन या पेय पदार्थों के सेवन से होने वाली बीमारी" }
-    }
+      "common-cold": "सामान्य सर्दी",
+      flu: "फ्लू",
+      gastroenteritis: "पेट और आँतों का संक्रमण",
+      "viral-infection": "वायरल संक्रमण",
+    },
   },
+
   te: {
-    title: "AI లక్షణ పరీక్షకం",
-    subtitle: "మీ లక్షణాల గురించి AI అంతర్దృష్టులను పొందండి।",
-    disclaimer: "ఈ సాధనం కేవలం సమాచార ప్రయోజనాల కోసం మాత్రమే.",
-    startButton: "AI లక్షణ పరీక్షకం ప్రారంభించండి",
-    selectLanguage: "భాష ఎంచుకోండి",
+    title: "ఏఐ లక్షణాల పరిశీలన",
+    subtitle: "ఏఐ సహాయంతో మీ లక్షణాల గురించి ఆరోగ్య సమాచారాన్ని తెలుసుకోండి",
+    disclaimer: "ఈ సాధనం సాధారణ ఆరోగ్య సమాచారాన్ని మాత్రమే అందిస్తుంది. ఇది వైద్య నిర్ధారణ కాదు.",
+    startButton: "ప్రారంభించండి",
+    selectLanguage: "మీ భాషను ఎంచుకోండి",
     selectSymptoms: "మీ లక్షణాలను ఎంచుకోండి",
-    selectSymptomsDesc: "మీ ప్రస్తుత పరిస్థితికి వర్తించే అన్ని లక్షణాలను ఎంచుకోండి।",
-    addCustomSymptom: "కస్టమ్ లక్షణం జోడించండి",
-    customSymptomPlaceholder: "మీ లక్షణాన్ని వివరించండి...",
-    addSymptom: "లక్షణం జోడించండి",
+    selectSymptomsDesc: "ప్రస్తుతం మీకు ఉన్న అన్ని లక్షణాలను ఎంచుకోండి.",
+    addCustomSymptom: "మరొక లక్షణాన్ని జోడించండి",
+    customSymptomPlaceholder: "మరొక లక్షణాన్ని నమోదు చేయండి",
+    addSymptom: "జోడించు",
+    add: "జోడించు",
     analyzeSymptoms: "లక్షణాలను విశ్లేషించండి",
-    back: "వెనుకకు",
-    analysisResults: "విశ్లేషణ ఫలితాలు",
-    analysisResultsDesc: "మీ లక్షణాల ఆధారంగా సంభావ్య పరిస్థితులు:",
-    backToSymptoms: "లక్షణాలకు తిరిగి వెళ్లండి",
-    match: "మ్యాచ్",
-    matchedSymptoms: "మ్యాచ్ అయిన లక్షణాలు",
+    analyzeWithAI: "ఏఐతో విశ్లేషించండి",
+    back: "వెనక్కి",
+    analysisResults: "ఏఐ లక్షణాల అంచనా",
+    assessmentTitle: "ఏఐ లక్షణాల అంచనా",
+    analysisResultsDesc: "సాధారణ ఆరోగ్య సమాచారం కోసం మీ లక్షణాలు ఏఐ సహాయకుడికి పంపబడ్డాయి.",
+    assessmentDescription: "సాధారణ ఆరోగ్య సమాచారం కోసం మీ లక్షణాలు ఏఐ సహాయకుడికి పంపబడ్డాయి.",
+    backToSymptoms: "లక్షణాల వద్దకు వెళ్ళండి",
+    match: "సరిపోలిక",
+    matchedSymptoms: "సరిపోలిన లక్షణాలు",
     of: "లో",
-    noResults: "సరిపోలిన నిర్దిష్ట పరిస్థితులు లేవు।",
-    importantDisclaimer: "ముఖ్యమైన నిరాకరణ",
-    disclaimerText: "ఈ AI లక్షణ పరీక్షకం కేవలం సమాచార ప్రయోజనాల కోసం మాత్రమే.",
-    checkDifferentSymptoms: "వేరే లక్షణాలను పరీక్షించండి",
+    noResults: "ఫలితాలు ఏవీ కనుగొనబడలేదు",
+    importantDisclaimer: "ముఖ్యమైన వైద్య సూచన",
+    medicalNoticeTitle: "ముఖ్యమైన వైద్య సూచన",
+    disclaimerText: "ఈ సమాచారం సాధారణ మార్గదర్శకత్వం కోసం మాత్రమే. ఇది వైద్యుల సలహా, నిర్ధారణ లేదా చికిత్సకు ప్రత్యామ్నాయం కాదు. తీవ్రమైన లక్షణాలు లేదా అత్యవసర పరిస్థితి ఉంటే వెంటనే వైద్య సహాయం పొందండి.",
+    medicalNoticeText: "ఈ సమాచారం సాధారణ మార్గదర్శకత్వం కోసం మాత్రమే. ఇది వైద్యుల సలహా, నిర్ధారణ లేదా చికిత్సకు ప్రత్యామ్నాయం కాదు. తీవ్రమైన లక్షణాలు లేదా అత్యవసర పరిస్థితి ఉంటే వెంటనే వైద్య సహాయం పొందండి.",
+    checkDifferentSymptoms: "వేరే లక్షణాలను పరిశీలించండి",
     startOver: "మళ్లీ ప్రారంభించండి",
-    voiceButton: "వాయిస్ ఇన్‌పుట్",
-    listening: "వింటున్నది...",
+    voiceButton: "మీ లక్షణాలను మాట్లాడండి",
+    listening: "వింటోంది...",
     stopListening: "వినడం ఆపండి",
-    voiceDetected: "వాయిస్ గుర్తించబడింది",
-    voiceTip: "వాయిస్ చిట్కా:",
-    voiceTipText: "\"నాకు జ్వరం మరియు తలనొప్పి ఉంది\" లేదా \"నా కడుపు నొప్పిస్తుంది మరియు వాంతులు అనిపిస్తున్నాయి\" వంటి లక్షణాలను చెప్పడానికి ప్రయత్నించండి.",
-    customSymptoms: "కస్టమ్ లక్షణాలు:",
-    includingCustomMatches: "కలుపుకొని",
-    customSymptomMatches: "కస్టమ్ లక్షణ మ్యాచ్‌లు",
+    voiceDetected: "గుర్తించిన లక్షణాలు",
+    voiceTip: "వాయిస్ ఇన్‌పుట్ సూచన",
+    voiceTipText: "స్పష్టంగా మాట్లాడి మీ లక్షణాలను వివరించండి.",
+    customSymptoms: "అదనపు లక్షణాలు",
+    includingCustomMatches: "అదనపు లక్షణాల సరిపోలికలు కూడా ఉన్నాయి",
+    customSymptomMatches: "అదనపు లక్షణాల సరిపోలికలు",
+    tellUsMore: "మరింత సమాచారం ఇవ్వండి",
+    durationQuestion: "ఈ లక్షణాలు మీకు ఎప్పటి నుంచి ఉన్నాయి?",
+    durationPlaceholder: "ఉదాహరణకు: 2 రోజుల నుంచి, నిన్నటి నుంచి",
+    additionalInfoLabel: "ఇతర ముఖ్యమైన సమాచారం ఏదైనా ఉందా? (ఐచ్ఛికం)",
+    additionalInfoPlaceholder: "ఉదాహరణకు: లక్షణాలు ఎక్కువవుతున్నాయి లేదా నిద్రపోవడంలో ఇబ్బంది ఉంది...",
+    aiReviewing: "ఏఐ మీ లక్షణాలను పరిశీలిస్తోంది...",
+    waitMessage: "దీనికి కొన్ని క్షణాలు పట్టవచ్చు.",
+    analysisErrorTitle: "ఏఐ విశ్లేషణ పొందలేకపోయాము",
+    unableToAnalyze: "మీ లక్షణాలను విశ్లేషించలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి.",
+    tryAgain: "మళ్లీ ప్రయత్నించండి",
+    selectAtLeastOneSymptom: "దయచేసి కనీసం ఒక లక్షణాన్ని ఎంచుకోండి.",
     symptoms: {
-      fever: { label: "జ్వరం", description: "సాధారణ కంటే ఎక్కువ శరీర ఉష్ణోగ్రత" },
-      "stomach-pain": { label: "కడుపు నొప్పి", description: "పొత్తికడుపు అసౌకర్యం లేదా నొప్పి" },
-      cold: { label: "జలుబు లక్షణాలు", description: "ముక్కు కారడం, మూసుకోవడం" },
-      cough: { label: "దగ్గు", description: "నిరంతర దగ్గు" },
-      "body-pain": { label: "శరీర నొప్పులు", description: "సాధారణ కండరాలు లేదా కీళ్ల నొప్పి" },
-      headache: { label: "తలనొప్పి", description: "తల లేదా ముఖ నొప్పి" },
-      nausea: { label: "వాంతులు", description: "అనారోగ్య భావన లేదా వాంతి కోరిక" },
-      fatigue: { label: "అలసట", description: "అధిక అలసట లేదా అలసట" }
+      fever: { label: "జ్వరం", description: "శరీర ఉష్ణోగ్రత సాధారణం కంటే ఎక్కువగా ఉండటం" },
+      "stomach-pain": { label: "కడుపు నొప్పి", description: "కడుపులో అసౌకర్యం లేదా నొప్పి" },
+      cold: { label: "జలుబు లక్షణాలు", description: "ముక్కు కారడం లేదా ముక్కు దిబ్బడ" },
+      cough: { label: "దగ్గు", description: "తరచుగా దగ్గు రావడం" },
+      "body-pain": { label: "ఒళ్ళు నొప్పులు", description: "కండరాలు లేదా కీళ్లలో నొప్పి" },
+      headache: { label: "తలనొప్పి", description: "తల లేదా ముఖంలో నొప్పి" },
+      nausea: { label: "వికారం", description: "వాంతి వచ్చినట్లు అనిపించడం" },
+      fatigue: { label: "అలసట", description: "తీవ్రమైన అలసట లేదా నీరసం" },
     },
     conditions: {
-      "common-cold": { name: "సాధారణ జలుబు", description: "ఎగువ శ్వాసకోశ మార్గం వైరల్ సంక్రమణ" },
-      flu: { name: "ఇన్ఫ్లుఎంజా (ఫ్లూ)", description: "శ్వాసకోశ వ్యవస్థ వైరల్ సంక్రమణ" },
-      gastroenteritis: { name: "గ్యాస్ట్రోఎంటెరైటిస్", description: "కడుపు మరియు పేగుల వాపు" },
-      migraine: { name: "మైగ్రేన్", description: "తీవ్రమైన తలనొప్పి తరచుగా వాంతులు మరియు కాంతి సున్నితత్వంతో" },
-      "viral-infection": { name: "వైరల్ సంక్రమణ", description: "సాధారణ వైరల్ సంక్రమణ" },
-      "food-poisoning": { name: "ఫుడ్ పాయిజనింగ్", description: "కలుషితమైన ఆహారం లేదా పానీయాలు తీసుకోవడం వల్ల కలిగే అనారోగ్యం" }
-    }
+      "common-cold": "సాధారణ జలుబు",
+      flu: "ఫ్లూ",
+      gastroenteritis: "కడుపు మరియు పేగుల ఇన్ఫెక్షన్",
+      "viral-infection": "వైరల్ ఇన్ఫెక్షన్",
+    },
   },
+
   pa: {
-    title: "AI ਲੱਛਣ ਜਾਂਚਕਰਤਾ",
-    subtitle: "ਆਪਣੇ ਲੱਛਣਾਂ ਬਾਰੇ AI ਜਾਣਕਾਰੀ ਪ੍ਰਾਪਤ ਕਰੋ।",
-    disclaimer: "ਇਹ ਸਾਧਨ ਸਿਰਫ਼ ਜਾਣਕਾਰੀ ਦੇ ਮਕਸਦਾਂ ਲਈ ਹੈ।",
-    startButton: "AI ਲੱਛਣ ਜਾਂਚਕਰਤਾ ਸ਼ੁਰੂ ਕਰੋ",
-    selectLanguage: "ਭਾਸ਼ਾ ਚੁਣੋ",
+    title: "ਏਆਈ ਲੱਛਣ ਜਾਂਚ",
+    subtitle: "ਏਆਈ ਦੀ ਮਦਦ ਨਾਲ ਆਪਣੇ ਲੱਛਣਾਂ ਬਾਰੇ ਸਿਹਤ ਜਾਣਕਾਰੀ ਪ੍ਰਾਪਤ ਕਰੋ",
+    disclaimer: "ਇਹ ਸਾਧਨ ਸਿਰਫ਼ ਆਮ ਸਿਹਤ ਜਾਣਕਾਰੀ ਦਿੰਦਾ ਹੈ, ਡਾਕਟਰੀ ਜਾਂਚ ਨਹੀਂ।",
+    startButton: "ਸ਼ੁਰੂ ਕਰੋ",
+    selectLanguage: "ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ",
     selectSymptoms: "ਆਪਣੇ ਲੱਛਣ ਚੁਣੋ",
-    selectSymptomsDesc: "ਆਪਣੀ ਮੌਜੂਦਾ ਸਥਿਤੀ ਲਈ ਲਾਗੂ ਸਾਰੇ ਲੱਛਣ ਚੁਣੋ।",
-    addCustomSymptom: "ਕਸਟਮ ਲੱਛਣ ਜੋੜੋ",
-    customSymptomPlaceholder: "ਆਪਣੇ ਲੱਛਣ ਦਾ ਵਰਣਨ ਕਰੋ...",
-    addSymptom: "ਲੱਛਣ ਜੋੜੋ",
+    selectSymptomsDesc: "ਇਸ ਸਮੇਂ ਤੁਹਾਨੂੰ ਜੋ ਵੀ ਲੱਛਣ ਹਨ, ਉਹ ਸਾਰੇ ਚੁਣੋ।",
+    addCustomSymptom: "ਹੋਰ ਲੱਛਣ ਸ਼ਾਮਲ ਕਰੋ",
+    customSymptomPlaceholder: "ਕੋਈ ਹੋਰ ਲੱਛਣ ਲਿਖੋ",
+    addSymptom: "ਸ਼ਾਮਲ ਕਰੋ",
+    add: "ਸ਼ਾਮਲ ਕਰੋ",
     analyzeSymptoms: "ਲੱਛਣਾਂ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰੋ",
+    analyzeWithAI: "ਏਆਈ ਨਾਲ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰੋ",
     back: "ਵਾਪਸ",
-    analysisResults: "ਵਿਸ਼ਲੇਸ਼ਣ ਨਤੀਜੇ",
-    analysisResultsDesc: "ਤੁਹਾਡੇ ਲੱਛਣਾਂ ਦੇ ਆਧਾਰ ਸੰਭਾਵਿਤ ਸਥਿਤੀਆਂ:",
-    backToSymptoms: "ਲੱਛਣਾਂ ਵਾਪਸ ਜਾਓ",
-    match: "ਮੈਚ",
-    matchedSymptoms: "ਮੈਚ ਕੀਤੇ ਲੱਛਣ",
-    of: "ਦੇ",
-    noResults: "ਕੋਈ ਖਾਸ ਸਥਿਤੀਆਂ ਮੇਲ ਨਹੀਂ ਖਾਂਦੀਆਂ।",
-    importantDisclaimer: "ਮਹੱਤਵਪੂਰਨ ਅਸਵੀਕਰਨ",
-    disclaimerText: "ਇਹ AI ਸਿਰਫ਼ ਜਾਣਕਾਰੀ ਦੇ ਮਕਸਦਾਂ ਲਈ ਹੈ।",
-    checkDifferentSymptoms: "ਵੱਖਰੇ ਲੱਛਣ ਜਾਂਚੋ",
-    startOver: "ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ",
-    voiceButton: "ਆਵਾਜ਼ ਇਨਪੁੱਟ",
+    analysisResults: "ਏਆਈ ਲੱਛਣ ਮੁਲਾਂਕਣ",
+    assessmentTitle: "ਏਆਈ ਲੱਛਣ ਮੁਲਾਂਕਣ",
+    analysisResultsDesc: "ਤੁਹਾਡੇ ਲੱਛਣ ਆਮ ਸਿਹਤ ਜਾਣਕਾਰੀ ਲਈ ਏਆਈ ਸਹਾਇਕ ਨੂੰ ਭੇਜੇ ਗਏ ਹਨ।",
+    assessmentDescription: "ਤੁਹਾਡੇ ਲੱਛਣ ਆਮ ਸਿਹਤ ਜਾਣਕਾਰੀ ਲਈ ਏਆਈ ਸਹਾਇਕ ਨੂੰ ਭੇਜੇ ਗਏ ਹਨ।",
+    backToSymptoms: "ਲੱਛਣਾਂ ਵੱਲ ਵਾਪਸ ਜਾਓ",
+    match: "ਮੇਲ",
+    matchedSymptoms: "ਮਿਲਦੇ ਲੱਛਣ",
+    of: "ਵਿੱਚੋਂ",
+    noResults: "ਕੋਈ ਨਤੀਜਾ ਨਹੀਂ ਮਿਲਿਆ",
+    importantDisclaimer: "ਮਹੱਤਵਪੂਰਨ ਡਾਕਟਰੀ ਸੂਚਨਾ",
+    medicalNoticeTitle: "ਮਹੱਤਵਪੂਰਨ ਡਾਕਟਰੀ ਸੂਚਨਾ",
+    disclaimerText: "ਇਹ ਜਾਣਕਾਰੀ ਸਿਰਫ਼ ਆਮ ਮਾਰਗਦਰਸ਼ਨ ਲਈ ਹੈ। ਇਹ ਡਾਕਟਰੀ ਸਲਾਹ, ਜਾਂਚ ਜਾਂ ਇਲਾਜ ਦਾ ਬਦਲ ਨਹੀਂ ਹੈ। ਗੰਭੀਰ ਲੱਛਣ ਜਾਂ ਐਮਰਜੈਂਸੀ ਹੋਣ 'ਤੇ ਤੁਰੰਤ ਡਾਕਟਰੀ ਸਹਾਇਤਾ ਲਵੋ।",
+    medicalNoticeText: "ਇਹ ਜਾਣਕਾਰੀ ਸਿਰਫ਼ ਆਮ ਮਾਰਗਦਰਸ਼ਨ ਲਈ ਹੈ। ਇਹ ਡਾਕਟਰੀ ਸਲਾਹ, ਜਾਂਚ ਜਾਂ ਇਲਾਜ ਦਾ ਬਦਲ ਨਹੀਂ ਹੈ। ਗੰਭੀਰ ਲੱਛਣ ਜਾਂ ਐਮਰਜੈਂਸੀ ਹੋਣ 'ਤੇ ਤੁਰੰਤ ਡਾਕਟਰੀ ਸਹਾਇਤਾ ਲਵੋ।",
+    checkDifferentSymptoms: "ਹੋਰ ਲੱਛਣਾਂ ਦੀ ਜਾਂਚ ਕਰੋ",
+    startOver: "ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ",
+    voiceButton: "ਆਪਣੇ ਲੱਛਣ ਬੋਲੋ",
     listening: "ਸੁਣ ਰਿਹਾ ਹੈ...",
     stopListening: "ਸੁਣਨਾ ਬੰਦ ਕਰੋ",
-    voiceDetected: "ਆਵਾਜ਼ ਪਛਾਣੀ ਗਈ",
-    voiceTip: "ਆਵਾਜ਼ ਟਿੱਪ:",
-    voiceTipText: "\"ਮੈਨੂੰ ਬੁਖ਼ਾਰ ਅਤੇ ਸਿਰ ਦਰਦ ਹੈ\" ਜਾਂ \"ਮੇਰੇ ਪੇਟ ਵਿੱਚ ਦਰਦ ਹੈ ਅਤੇ ਮਤਲੀ ਆ ਰਹੀ ਹੈ\" ਵਰਗੇ ਲੱਛਣ ਕਹਿਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-    customSymptoms: "ਕਸਟਮ ਲੱਛਣ:",
-    includingCustomMatches: "ਸ਼ਾਮਲ ਕਰਕੇ",
-    customSymptomMatches: "ਕਸਟਮ ਲੱਛਣ ਮੈਚ",
+    voiceDetected: "ਪਛਾਣੇ ਗਏ ਲੱਛਣ",
+    voiceTip: "ਆਵਾਜ਼ ਰਾਹੀਂ ਜਾਣਕਾਰੀ ਦੇਣ ਲਈ ਸੁਝਾਅ",
+    voiceTipText: "ਸਾਫ਼ ਬੋਲੋ ਅਤੇ ਆਪਣੇ ਲੱਛਣ ਦੱਸੋ।",
+    customSymptoms: "ਹੋਰ ਲੱਛਣ",
+    includingCustomMatches: "ਹੋਰ ਲੱਛਣਾਂ ਦੇ ਮੇਲ ਵੀ ਸ਼ਾਮਲ ਹਨ",
+    customSymptomMatches: "ਹੋਰ ਲੱਛਣਾਂ ਦੇ ਮੇਲ",
+    tellUsMore: "ਸਾਨੂੰ ਥੋੜ੍ਹਾ ਹੋਰ ਦੱਸੋ",
+    durationQuestion: "ਤੁਹਾਨੂੰ ਇਹ ਲੱਛਣ ਕਿੰਨੇ ਸਮੇਂ ਤੋਂ ਹਨ?",
+    durationPlaceholder: "ਉਦਾਹਰਨ: 2 ਦਿਨਾਂ ਤੋਂ, ਕੱਲ੍ਹ ਤੋਂ",
+    additionalInfoLabel: "ਕੀ ਕੋਈ ਹੋਰ ਜ਼ਰੂਰੀ ਜਾਣਕਾਰੀ ਹੈ? (ਵਿਕਲਪਿਕ)",
+    additionalInfoPlaceholder: "ਉਦਾਹਰਨ: ਲੱਛਣ ਵੱਧ ਰਹੇ ਹਨ ਜਾਂ ਮੈਨੂੰ ਸੌਣ ਵਿੱਚ ਮੁਸ਼ਕਲ ਆ ਰਹੀ ਹੈ...",
+    aiReviewing: "ਏਆਈ ਤੁਹਾਡੇ ਲੱਛਣਾਂ ਦੀ ਜਾਂਚ ਕਰ ਰਿਹਾ ਹੈ...",
+    waitMessage: "ਇਸ ਵਿੱਚ ਕੁਝ ਪਲ ਲੱਗ ਸਕਦੇ ਹਨ।",
+    analysisErrorTitle: "ਏਆਈ ਵਿਸ਼ਲੇਸ਼ਣ ਪ੍ਰਾਪਤ ਨਹੀਂ ਹੋ ਸਕਿਆ",
+    unableToAnalyze: "ਤੁਹਾਡੇ ਲੱਛਣਾਂ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+    tryAgain: "ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
+    selectAtLeastOneSymptom: "ਕਿਰਪਾ ਕਰਕੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਲੱਛਣ ਚੁਣੋ।",
     symptoms: {
-      fever: { label: "ਬੁਖ਼ਾਰ", description: "ਸਧਾਰਨ ਨਾਲੋਂ ਜ਼ਿਆਦਾ ਸਰੀਰ ਦਾ ਤਾਪਮਾਨ" },
-      "stomach-pain": { label: "ਪੇਟ ਦਰਦ", description: "ਪੇਟ ਵਿੱਚ ਬੇਅਰਾਮੀ ਜਾਂ ਦਰਦ" },
-      cold: { label: "ਜ਼ੁਕਾਮ ਦੇ ਲੱਛਣ", description: "ਨੱਕ ਵਗਣਾ, ਬੰਦ ਹੋਣਾ" },
-      cough: { label: "ਖੰਘ", description: "ਲਗਾਤਾਰ ਖੰਘ" },
-      "body-pain": { label: "ਸਰੀਰ ਦਰਦ", description: "ਸਧਾਰਨ ਮਾਸਪੇਸ਼ੀਆਂ ਜਾਂ ਜੋੜਾਂ ਦਾ ਦਰਦ" },
-      headache: { label: "ਸਿਰ ਦਰਦ", description: "ਸਿਰ ਜਾਂ ਚਿਹਰੇ ਦਾ ਦਰਦ" },
-      nausea: { label: "ਮਤਲੀ", description: "ਬਿਮਾਰੀ ਦੀ ਭਾਵਨਾ ਜਾਂ ਉਲਟੀ ਦਾ ਅਹਿਸਾਸ" },
-      fatigue: { label: "ਥਕਾਵਟ", description: "ਬਹੁਤ ਜ਼ਿਆਦਾ ਥਕਾਵਟ ਜਾਂ ਕਮਜ਼ੋਰੀ" }
+      fever: { label: "ਬੁਖਾਰ", description: "ਸਰੀਰ ਦਾ ਤਾਪਮਾਨ ਆਮ ਨਾਲੋਂ ਵੱਧ ਹੋਣਾ" },
+      "stomach-pain": { label: "ਪੇਟ ਦਰਦ", description: "ਪੇਟ ਵਿੱਚ ਬੇਆਰਾਮੀ ਜਾਂ ਦਰਦ" },
+      cold: { label: "ਜ਼ੁਕਾਮ ਦੇ ਲੱਛਣ", description: "ਨੱਕ ਵਗਣਾ ਜਾਂ ਨੱਕ ਬੰਦ ਹੋਣਾ" },
+      cough: { label: "ਖੰਘ", description: "ਲਗਾਤਾਰ ਖੰਘ ਆਉਣਾ" },
+      "body-pain": { label: "ਸਰੀਰ ਵਿੱਚ ਦਰਦ", description: "ਮਾਸਪੇਸ਼ੀਆਂ ਜਾਂ ਜੋੜਾਂ ਵਿੱਚ ਦਰਦ" },
+      headache: { label: "ਸਿਰ ਦਰਦ", description: "ਸਿਰ ਜਾਂ ਚਿਹਰੇ ਵਿੱਚ ਦਰਦ" },
+      nausea: { label: "ਮਤਲੀ", description: "ਉਲਟੀ ਆਉਣ ਵਰਗਾ ਮਹਿਸੂਸ ਹੋਣਾ" },
+      fatigue: { label: "ਥਕਾਵਟ", description: "ਬਹੁਤ ਜ਼ਿਆਦਾ ਥਕਾਵਟ ਜਾਂ ਕਮਜ਼ੋਰੀ" },
     },
     conditions: {
-      "common-cold": { name: "ਆਮ ਜ਼ੁਕਾਮ", description: "ਉਪਰਲੇ ਸਾਹ ਮਾਰਗ ਵਾਈਰਲ ਲਾਗ" },
-      flu: { name: "ਇਨਫਲੂਐਂਜ਼ਾ (ਫਲੂ)", description: "ਸਾਹ ਪ੍ਰਣਾਲੀ ਵਾਈਰਲ ਲਾਗ" },
-      gastroenteritis: { name: "ਗੈਸਟ੍ਰੋਐਂਟਰਾਈਟਿਸ", description: "ਪੇਟ ਅਤੇ ਆਂਦਰਾਂ ਦੀ ਸੋਜ" },
-      migraine: { name: "ਮਾਈਗਰੇਨ", description: "ਗੰਭੀਰ ਸਿਰ ਦਰਦ ਅਕਸਰ ਮਤਲੀ ਅਤੇ ਰੋਸ਼ਨੀ ਸੰਵੇਦਨਾ ਨਾਲ" },
-      "viral-infection": { name: "ਵਾਈਰਲ ਲਾਗ", description: "ਸਧਾਰਨ ਵਾਈਰਲ ਲਾਗ" },
-      "food-poisoning": { name: "ਫੂਡ ਪਾਇਜ਼ਨਿੰਗ", description: "ਗੰਦੇ ਭੋਜਨ ਜਾਂ ਪੀਣ ਵਾਲੇ ਪਦਾਰਥਾਂ ਦੇ ਸੇਵਨ ਨਾਲ ਹੋਣ ਵਾਲੀ ਬਿਮਾਰੀ" }
-    }
-  }
+      "common-cold": "ਆਮ ਜ਼ੁਕਾਮ",
+      flu: "ਫਲੂ",
+      gastroenteritis: "ਪੇਟ ਅਤੇ ਆਂਦਰਾਂ ਦੀ ਲਾਗ",
+      "viral-infection": "ਵਾਇਰਲ ਇਨਫੈਕਸ਼ਨ",
+    },
+  },
 };
 
-export const getSymptomTranslation = (key: string, language?: Language): string => {
-  const keys = key.split('.');
+export const getSymptomTranslation = (
+  key: string,
+  language?: Language
+): string => {
+  const keys = key.split(".");
   const targetLanguage = language || currentLanguage;
-  let translation: any = translations[targetLanguage] || translations.en;
-  
+
+  let translation: any =
+    translations[targetLanguage] || translations.en;
+
   for (const k of keys) {
     translation = translation?.[k];
   }
-  
-  return translation || key;
+
+  return typeof translation === "string" ? translation : key;
 };

@@ -9,7 +9,7 @@ import { toast } from "@/hooks/use-toast";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/lib/supabase";
-
+import { useNavigate } from "react-router-dom";
 const doctorsDatabase = [
   {
     name: "Dr. Rajesh Kumar",
@@ -62,7 +62,7 @@ const today = () => {
 export default function DoctorAppointment() {
   const { t } = useLanguage();
   const { user } = useAuth();
-
+  const navigate = useNavigate();
   const [symptomQuery, setSymptomQuery] = useState("");
   const [searchResults, setSearchResults] = useState<any[]>([]);
   const [appointmentDate, setAppointmentDate] = useState(today());
@@ -321,7 +321,15 @@ export default function DoctorAppointment() {
                       <Badge variant="outline">
                         {appointment.doctor_specialty || "Consultation"}
                       </Badge>
-
+                       {appointment.status === "accepted" && (
+  <Button
+    onClick={() =>
+      navigate(`/video-consultation/${appointment.id}`)
+    }
+  >
+    Join Video Consultation
+  </Button>
+)}
                       <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-muted-foreground">
                         <div className="flex items-center gap-2">
                           <Calendar className="h-4 w-4" />

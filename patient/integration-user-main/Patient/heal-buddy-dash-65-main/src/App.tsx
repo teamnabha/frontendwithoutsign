@@ -16,7 +16,7 @@ import DoctorAppointment from "./pages/DoctorAppointment";
 import Flashcards from "./pages/Flashcards";
 import AISymptomChecker from "./pages/AISymptomChecker";
 import NotFound from "./pages/NotFound";
-
+import VideoConsultation from "./pages/VideoConsultation";
 const queryClient = new QueryClient();
 
 function AppContent() {
@@ -51,6 +51,10 @@ function AppContent() {
         <Route path="/flashcards" element={<Flashcards />} />
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />
+        <Route
+  path="/video-consultation/:appointmentId"
+  element={<VideoConsultation />}
+/>
       </Routes>
     </Layout>
   );

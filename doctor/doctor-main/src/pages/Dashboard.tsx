@@ -388,17 +388,28 @@ const Dashboard = () => {
                             </>
                           )}
 
-                          {appointment.status === "accepted" && (
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              onClick={() => updateAppointment(appointment.id, "completed")}
-                              disabled={updatingId === appointment.id}
-                            >
-                              <Check className="w-4 h-4 mr-1" />
-                              Mark Completed
-                            </Button>
-                          )}
+                         {appointment.status === "accepted" && (
+  <>
+    <Button
+      size="sm"
+      onClick={() =>
+        navigate(`/video-consultation/${appointment.id}`)
+      }
+    >
+      Join Video Consultation
+    </Button>
+
+    <Button
+      size="sm"
+      variant="outline"
+      onClick={() => updateAppointment(appointment.id, "completed")}
+      disabled={updatingId === appointment.id}
+    >
+      <Check className="w-4 h-4 mr-1" />
+      Mark Completed
+    </Button>
+  </>
+)}
 
                           {updatingId === appointment.id && (
                             <span className="text-sm text-muted-foreground self-center">
