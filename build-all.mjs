@@ -1,4 +1,5 @@
-﻿import { execSync } from "node:child_process";
+﻿
+import { execSync } from "node:child_process";
 import { cpSync, mkdirSync, rmSync } from "node:fs";
 import path from "node:path";
 
@@ -9,7 +10,6 @@ const apps = [
   { name: "Patient", dir: "patient/integration-user-main/Patient/heal-buddy-dash-65-main", output: "patient" },
   { name: "Doctor", dir: "doctor/doctor-main", output: "doctor" },
   { name: "Pharmacist", dir: "pharmacist/pharmacist-main", output: "pharmacist" },
-  { name: "Official", dir: "offical/health-empower-portal-45-main", output: "official" },
 ];
 
 rmSync(path.join(root, "dist"), { recursive: true, force: true });
@@ -37,4 +37,4 @@ for (const app of apps) {
   console.log(`${app.name} copied successfully.`);
 }
 
-console.log("\nAll five apps built and combined successfully!");
+console.log("\nAll four apps built and combined successfully!");

@@ -1,5 +1,6 @@
+
 {
-"framework": null,
+  "framework": null,
   "buildCommand": "node build-all.mjs",
   "outputDirectory": "dist",
   "rewrites": [
@@ -26,14 +27,6 @@
     {
       "source": "/pharmacist/:path*",
       "destination": "/pharmacist/index.html"
-    },
-    {
-      "source": "/official",
-      "destination": "/official/index.html"
-    },
-    {
-      "source": "/official/:path*",
-      "destination": "/official/index.html"
     }
   ]
 }

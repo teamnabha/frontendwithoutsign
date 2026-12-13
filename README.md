@@ -1,370 +1,531 @@
-# 🏥 SwasthLink – Integrated Healthcare Platform
+# \# SwasthLink – Integrated Healthcare Platform
 
-**Connecting Patients, Doctors, Pharmacists and Health Officials Through Technology**
+#
 
-SwasthLink is an integrated digital healthcare platform designed to simplify healthcare access and improve communication between patients, doctors, pharmacists and health officials.
+# SwasthLink is an integrated digital healthcare platform connecting patients, doctors, and pharmacists through a unified system.
 
-The platform brings multiple healthcare services together through five interconnected portals, providing AI-powered symptom assistance, doctor recommendations, appointment management and online video consultations.
+#
 
----
+# The platform provides patient health assistance, appointment management, and online consultations through four integrated portals.
 
-## 📌 Project Overview
+#
 
-Traditional healthcare systems often involve challenges such as difficulty accessing doctors, delays in appointments, limited communication and lack of centralized healthcare services.
+# \## 1. Project Overview
 
-SwasthLink aims to address these challenges through a unified digital healthcare ecosystem.
+#
 
-The platform provides different interfaces for different healthcare stakeholders while integrating common backend services.
+# SwasthLink aims to simplify healthcare access and improve communication between patients, doctors, and pharmacists.
 
-## 🎯 Objectives
+#
 
-- Provide a centralized digital healthcare platform.
-- Help patients understand their symptoms using AI.
-- Recommend suitable medical specialists based on reported symptoms.
-- Simplify doctor appointment management.
-- Enable online consultations between patients and doctors.
-- Improve coordination among healthcare stakeholders.
-- Support multilingual healthcare interactions.
+# \### Objectives
 
----
+# \- Provide a centralized digital healthcare platform.
 
-## 🌐 Five Integrated Portals
+# \- Offer AI-powered symptom assistance.
 
-### 1. Patient Portal
-- Patient login and registration.
-- AI-powered symptom checker.
-- Symptom analysis and medical guidance.
-- Recommended medical specialties and doctors.
-- Appointment booking and appointment tracking.
-- Online video consultations.
-- Multilingual symptom assistance.
+# \- Recommend suitable medical specialties.
 
-### 2. Doctor Portal
-- Doctor login and dashboard.
-- View appointment requests.
-- Accept or reject appointments.
-- Manage appointment status.
-- Join video consultations with patients.
-- Mark appointments as completed.
+# \- Simplify appointment booking and management.
 
-### 3. Pharmacist Portal
-- Dedicated pharmacist interface.
-- Pharmacy-related healthcare services.
+# \- Enable online patient-doctor consultations.
 
-### 4. Health Official Portal
-- Dedicated interface for health officials.
-- Centralized access to healthcare-related services.
+# \- Support multilingual healthcare interactions.
 
-### 5. Login Portal
-- Centralized login interface.
-- Navigation to the appropriate portal.
-- Separate access points for patients, doctors, pharmacists and health officials.
+#
 
----
+# \## 2. Integrated Portals
 
-## 🤖 AI-Powered Symptom Checker
+#
 
-One of the major features of SwasthLink is its AI-powered symptom assistant.
+# \### 1. Login Portal
 
-### Workflow
+# \- Centralized login interface.
 
-1. Patient selects or describes their symptoms.
-2. Patient provides symptom duration and additional information.
-3. The system sends the information to a Supabase Edge Function.
-4. The Edge Function communicates with the Groq AI API.
-5. AI generates patient-friendly health guidance.
-6. The system provides a suggested medical specialty and urgency level.
+# \- Navigation to the appropriate portal.
 
-### Features
-
-- AI-generated symptom guidance.
-- Recommended medical specialty.
-- Consultation recommendations.
-- Urgency classification:
-  - Routine
-  - Soon
-  - Emergency
-- Multilingual response support:
-  - English
-  - Telugu
-  - Hindi
-  - Punjabi
-- Voice input and text-to-speech support.
-
-**Note:** AI-generated information is intended for informational assistance and does not replace professional medical diagnosis or emergency medical care.
-
----
-
-## 📅 Appointment Management
-
-SwasthLink includes an appointment management workflow connecting patients and doctors.
-
-### Patient Workflow
-- Access the appointment booking page.
-- View available doctor options.
-- Select appointment details.
-- Submit appointment requests.
-- Track appointment status.
-
-### Doctor Workflow
-- View appointment requests.
-- Accept or reject appointments.
-- Update appointment status.
-- Join consultations for accepted appointments.
-
-Appointment information is stored using Supabase.
-
-**Planned enhancement:** Complete integration of AI-recommended doctors with real-time doctor availability and appointment slot selection.
-
----
-
-## 🎥 Video Consultation
-
-SwasthLink integrates Jitsi Meet for online patient-doctor consultations.
-
-Features:
-- Shared consultation rooms.
-- Patient and doctor video interaction.
-- Appointment-based consultation navigation.
-- Access to consultations after appointment acceptance.
-
-The current implementation uses the public Jitsi Meet service. Production deployment should use appropriate authentication and meeting security.
-
----
-
-## 🛠️ Technology Stack
-
-| Category | Technologies |
-|---|---|
-| Frontend | React, TypeScript |
-| Build Tool | Vite |
-| Styling | Tailwind CSS |
-| UI Components | shadcn/ui |
-| Icons | Lucide React |
-| Backend Services | Supabase |
-| Database | Supabase |
-| Serverless Functions | Supabase Edge Functions |
-| AI Integration | Groq API |
-| Video Consultation | Jitsi Meet |
-| Deployment | Vercel |
-| Version Control | Git and GitHub |
-| IDE | Qoder |
-
----
-
-## 🏗️ Project Architecture
+# \- Access points for patients, doctors, and pharmacists.
 
-The project contains five independent frontend applications integrated into a single deployment.
-
-```text
-SwasthLink/
-│
-├── login/
-│   └── swasth-link-hub-main/
-│
-├── patient/
-│   └── integration-user-main/
-│       └── Patient/
-│           └── heal-buddy-dash-65-main/
-│
-├── doctor/
-│   └── doctor-main/
-│
-├── pharmacist/
-│   └── pharmacist-main/
-│
-├── offical/
-│   └── health-empower-portal-45-main/
-│
-├── supabase/
-│   └── functions/
-│       ├── symptom-assistant/
-│       └── doctor-appointments/
-│
-├── build-all.mjs
-├── vercel.json
-├── .gitignore
-└── README.md
-```
+#
 
-### Application Routes
+# \### 2. Patient Portal
 
-| Portal | Route |
-|---|---|
-| Login | `/` |
-| Patient | `/patient/` |
-| Doctor | `/doctor/` |
-| Pharmacist | `/pharmacist/` |
-| Health Official | `/official/` |
+# \- Patient login and registration.
 
----
+# \- AI-powered symptom checker.
 
-## ⚙️ Installation and Setup
+# \- Symptom analysis and health guidance.
 
-### Prerequisites
+# \- Medical specialty recommendations.
 
-Install the following:
+# \- Appointment booking and tracking.
 
-- Node.js
-- npm
-- Git
-- Supabase account
-- Groq API key
+# \- Online video consultations.
 
-### 1. Clone the Repository
+# \- Multilingual assistance.
 
-```bash
-git clone https://github.com/teamnabha/frontendwithoutsign.git
-```
+#
 
-### 2. Navigate to the Project
+# \### 3. Doctor Portal
 
-```bash
-cd frontendwithoutsign
-```
+# \- Doctor login and dashboard.
 
-### 3. Install Dependencies
+# \- View appointment requests.
 
-Install dependencies separately for the frontend applications.
+# \- Accept or reject appointments.
 
-**Login Portal**
+# \- Update appointment status.
 
-```bash
-npm install --prefix login/swasth-link-hub-main
-```
+# \- Join video consultations.
 
-**Patient Portal**
+#
 
-```bash
-npm install --prefix patient/integration-user-main/Patient/heal-buddy-dash-65-main
-```
+# \### 4. Pharmacist Portal
 
-**Doctor Portal**
+# \- Dedicated pharmacist interface.
 
-```bash
-npm install --prefix doctor/doctor-main
-```
+# \- Pharmacy-related healthcare services.
 
-**Pharmacist Portal**
+#
 
-```bash
-npm install --prefix pharmacist/pharmacist-main
-```
+# \## 3. AI-Powered Symptom Checker
 
-**Health Official Portal**
+#
 
-```bash
-npm install --prefix offical/health-empower-portal-45-main
-```
+# The patient portal includes an AI-powered symptom assistant.
 
-### 4. Configure Supabase
+#
 
-Create the required environment configuration for the Patient Portal.
+# \### Workflow
 
-Create a `.env.local` file inside:
+# 1\. Patient enters their symptoms.
 
-`patient/integration-user-main/Patient/heal-buddy-dash-65-main/`
+# 2\. Patient provides additional symptom information.
 
-Add:
+# 3\. The application sends the request to a Supabase Edge Function.
 
-```env
-VITE_SUPABASE_URL=your_supabase_project_url
-VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
-```
+# 4\. The Edge Function communicates with the Groq AI API.
 
-Configure the required Groq API secret in Supabase Edge Function secrets.
+# 5\. AI generates patient-friendly health guidance.
 
-Never commit API secrets, service role keys or environment files to GitHub.
+# 6\. The system provides suggested medical specialties and urgency information.
 
-### 5. Run an Individual Portal
+#
 
-Example – Patient Portal:
+# \### Features
 
-```bash
-npm run dev --prefix patient/integration-user-main/Patient/heal-buddy-dash-65-main
-```
+# \- AI-generated symptom guidance.
 
-Example – Doctor Portal:
+# \- Suggested medical specialties.
 
-```bash
-npm run dev --prefix doctor/doctor-main
-```
+# \- Urgency classification.
 
-Use the corresponding application directory for the other portals.
+# \- English, Telugu, Hindi, and Punjabi support.
 
----
+# \- Voice input and text-to-speech support.
 
-## 🚀 Build and Deployment
+#
 
-SwasthLink uses a combined build process to integrate all five portals into a single Vercel deployment.
+# \*\*Note:\*\* AI-generated information is for informational assistance and does not replace professional medical diagnosis or emergency care.
 
-Run the combined build from the repository root:
+#
 
-```bash
-node build-all.mjs
-```
+# \## 4. Appointment Management
 
-The generated deployment structure is:
+#
 
-```text
-dist/
-├── index.html
-├── patient/
-├── doctor/
-├── pharmacist/
-└── official/
-```
+# \### Patient Workflow
 
-The application is configured for deployment using Vercel.
+# \- View doctor options.
 
-**Production URL:**
+# \- Submit appointment requests.
 
-https://swasthlink-integrated.vercel.app
+# \- Track appointment status.
 
----
+#
 
-## 🔐 Security Considerations
+# \### Doctor Workflow
 
-- Keep environment variables outside version control.
-- Never expose Supabase service role keys in frontend code.
-- Configure appropriate Supabase Row Level Security policies.
-- Validate appointment requests on the backend.
-- Secure doctor authentication before production deployment.
-- Use authenticated and protected video consultation rooms.
+# \- View appointment requests.
 
----
+# \- Accept or reject appointments.
 
-## 🔮 Future Enhancements
+# \- Update appointment status.
 
-- AI-integrated doctor appointment booking.
-- Real-time doctor availability management.
-- Dynamic appointment slot selection.
-- Secure patient-doctor communication.
-- Improved multilingual AI conversations.
-- Advanced health analytics for officials.
-- Enhanced pharmacy management.
-- Secure authentication and authorization across all portals.
+# \- Join consultations for accepted appointments.
 
----
+#
 
-## 👩‍💻 Development
+# Appointment information is managed using Supabase.
 
-This project is developed as an integrated healthcare technology solution with a focus on accessibility, AI-assisted healthcare support and digital healthcare coordination.
+#
 
-**Repository:**  
-https://github.com/teamnabha/frontendwithoutsign
+# \## 5. Video Consultation
 
-**Deployment:**  
-https://swasthlink-integrated.vercel.app
+#
 
----
+# SwasthLink integrates Jitsi Meet for online patient-doctor consultations.
 
-## 📄 Disclaimer
+#
 
-SwasthLink is a healthcare technology platform developed to support digital healthcare interactions. AI-generated responses are informational only and should not be considered a substitute for professional medical advice, diagnosis or treatment.
+# Features:
 
-For medical emergencies, seek immediate professional medical assistance.
+# \- Shared consultation rooms.
 
----
+# \- Audio and video interaction.
 
-**SwasthLink – Making Healthcare More Accessible Through Technology.** ❤️
+# \- Appointment-based consultation navigation.
+
+# \- Access to consultations after appointment acceptance.
+
+#
+
+# The current implementation uses the public Jitsi Meet service.
+
+#
+
+# \## 6. Technology Stack
+
+#
+
+# | Category | Technologies |
+
+# |---|---|
+
+# | Frontend | React, TypeScript |
+
+# | Build Tool | Vite |
+
+# | Styling | Tailwind CSS |
+
+# | UI Components | shadcn/ui |
+
+# | Icons | Lucide React |
+
+# | Backend Services | Supabase |
+
+# | Database | Supabase |
+
+# | Serverless Functions | Supabase Edge Functions |
+
+# | AI Integration | Groq API |
+
+# | Video Consultation | Jitsi Meet |
+
+# | Deployment | Vercel |
+
+# | Version Control | Git, GitHub |
+
+# | IDE | Qoder |
+
+#
+
+# \## 7. Project Architecture
+
+#
+
+# ```text
+
+# SwasthLink/
+
+# ├── login/
+
+# │   └── swasth-link-hub-main/
+
+# ├── patient/
+
+# │   └── integration-user-main/
+
+# │       └── Patient/
+
+# │           └── heal-buddy-dash-65-main/
+
+# ├── doctor/
+
+# │   └── doctor-main/
+
+# ├── pharmacist/
+
+# │   └── pharmacist-main/
+
+# ├── supabase/
+
+# │   └── functions/
+
+# │       ├── symptom-assistant/
+
+# │       └── doctor-appointments/
+
+# ├── build-all.mjs
+
+# ├── vercel.json
+
+# ├── .gitignore
+
+# └── README.md
+
+# ```
+
+#
+
+# \### Application Routes
+
+#
+
+# | Portal | Route |
+
+# |---|---|
+
+# | Login | `/` |
+
+# | Patient | `/patient/` |
+
+# | Doctor | `/doctor/` |
+
+# | Pharmacist | `/pharmacist/` |
+
+#
+
+# \## 8. Installation and Setup
+
+#
+
+# \### Prerequisites
+
+# \- Node.js
+
+# \- npm
+
+# \- Git
+
+# \- Supabase account
+
+# \- Groq API key
+
+#
+
+# \### Step 1: Clone the Repository
+
+#
+
+# ```bash
+
+# git clone https://github.com/teamnabha/frontendwithoutsign.git
+
+# ```
+
+#
+
+# \### Step 2: Navigate to the Project
+
+#
+
+# ```bash
+
+# cd frontendwithoutsign
+
+# ```
+
+#
+
+# \### Step 3: Install Dependencies
+
+#
+
+# ```bash
+
+# npm install --prefix login/swasth-link-hub-main
+
+# npm install --prefix patient/integration-user-main/Patient/heal-buddy-dash-65-main
+
+# npm install --prefix doctor/doctor-main
+
+# npm install --prefix pharmacist/pharmacist-main
+
+# ```
+
+#
+
+# \### Step 4: Configure Supabase
+
+#
+
+# Create a `.env.local` file inside:
+
+#
+
+# `patient/integration-user-main/Patient/heal-buddy-dash-65-main/`
+
+#
+
+# Add the following configuration:
+
+#
+
+# ```env
+
+# VITE\_SUPABASE\_URL=your\_supabase\_project\_url
+
+# VITE\_SUPABASE\_PUBLISHABLE\_KEY=your\_supabase\_publishable\_key
+
+# ```
+
+#
+
+# Configure the required Groq API secret in Supabase Edge Function secrets.
+
+#
+
+# Never commit API secrets or service role keys to GitHub.
+
+#
+
+# \## 9. Running the Application
+
+#
+
+# Example – Patient Portal:
+
+#
+
+# ```bash
+
+# npm run dev --prefix patient/integration-user-main/Patient/heal-buddy-dash-65-main
+
+# ```
+
+#
+
+# Example – Doctor Portal:
+
+#
+
+# ```bash
+
+# npm run dev --prefix doctor/doctor-main
+
+# ```
+
+#
+
+# Use the corresponding application directory to run the other portals.
+
+#
+
+# \## 10. Build and Deployment
+
+#
+
+# The four frontend applications are combined into one deployment using the root build script.
+
+#
+
+# Run from the repository root:
+
+#
+
+# ```bash
+
+# node build-all.mjs
+
+# ```
+
+#
+
+# The combined output structure is:
+
+#
+
+# ```text
+
+# dist/
+
+# ├── index.html
+
+# ├── patient/
+
+# │   └── index.html
+
+# ├── doctor/
+
+# │   └── index.html
+
+# └── pharmacist/
+
+# &#x20;   └── index.html
+
+# ```
+
+#
+
+# The project is configured for deployment using Vercel.
+
+#
+
+# Production URL:
+
+#
+
+# https://swasthlink-integrated.vercel.app
+
+#
+
+# \## 11. Security Considerations
+
+#
+
+# \- Keep environment variables outside version control.
+
+# \- Never expose Supabase service role keys in frontend code.
+
+# \- Configure appropriate Supabase Row Level Security policies.
+
+# \- Validate appointment requests on the backend.
+
+# \- Secure doctor authentication before production deployment.
+
+# \- Use appropriate authentication and protection for video consultations.
+
+#
+
+# \## 12. Future Enhancements
+
+#
+
+# \- AI-integrated doctor appointment booking.
+
+# \- Real-time doctor availability.
+
+# \- Dynamic appointment slot selection.
+
+# \- Secure patient-doctor communication.
+
+# \- Improved multilingual AI conversations.
+
+# \- Advanced pharmacy management.
+
+# \- Enhanced authentication and authorization.
+
+#
+
+# \## 13. Disclaimer
+
+#
+
+# SwasthLink is a healthcare technology platform developed to support digital healthcare interactions. AI-generated responses are informational only and should not be considered a substitute for professional medical advice, diagnosis, or treatment.
+
+#
+
+# For medical emergencies, seek immediate professional medical assistance.
+
+#
+
+# \---
+
+#
+
+# \*\*SwasthLink – Making Healthcare More Accessible Through Technology.\*\*
+
+#
+
+# Repository: https://github.com/teamnabha/frontendwithoutsign

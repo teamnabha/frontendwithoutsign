@@ -18,10 +18,7 @@ interface Translations {
     title: string;
     description: string;
   };
-  official: {
-    title: string;
-    description: string;
-  };
+
   footer: string;
   loginToast: {
     title: string;
@@ -39,17 +36,14 @@ const translations: Record<Language, Translations> = {
       description: 'Access your health records and appointments'
     },
     doctor: {
-      title: 'Doctor', 
+      title: 'Doctor',
       description: 'Manage patient care and medical records'
     },
     pharmacist: {
       title: 'Pharmacist',
       description: 'Handle prescriptions and medication inventory'
     },
-    official: {
-      title: 'Official',
-      description: 'Administrative oversight and system management'
-    },
+
     footer: 'Secure healthcare management platform powered by SwasthLink',
     loginToast: {
       title: 'Login',
@@ -72,10 +66,7 @@ const translations: Record<Language, Translations> = {
       title: 'फार्मासिस्ट',
       description: 'नुस्खे और दवा की सूची का प्रबंधन करें'
     },
-    official: {
-      title: 'अधिकारी',
-      description: 'प्रशासनिक निरीक्षण और सिस्टम प्रबंधन'
-    },
+
     footer: 'स्वास्थ्य लिंक द्वारा संचालित सुरक्षित स्वास्थ्य सेवा प्रबंधन प्लेटफॉर्म',
     loginToast: {
       title: 'लॉगिन',
@@ -98,10 +89,7 @@ const translations: Record<Language, Translations> = {
       title: 'ਫਾਰਮਾਸਿਸਟ',
       description: 'ਨੁਸਖ਼ੇ ਅਤੇ ਦਵਾਈ ਦੀ ਸੂਚੀ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ'
     },
-    official: {
-      title: 'ਅਧਿਕਾਰੀ',
-      description: 'ਪ੍ਰਸ਼ਾਸਨਿਕ ਨਿਗਰਾਨੀ ਅਤੇ ਸਿਸਟਮ ਪ੍ਰਬੰਧਨ'
-    },
+
     footer: 'ਸਵਾਸਥ ਲਿੰਕ ਦੁਆਰਾ ਸੰਚਾਲਿਤ ਸੁਰੱਖਿਅਤ ਸਿਹਤ ਸੇਵਾ ਪ੍ਰਬੰਧਨ ਪਲੇਟਫਾਰਮ',
     loginToast: {
       title: 'ਲਾਗਇਨ',
@@ -124,10 +112,7 @@ const translations: Record<Language, Translations> = {
       title: 'ఫార్మసిస్ట్',
       description: 'ప్రిస్క్రిప్షన్లు మరియు మందుల జాబితాను నిర్వహించండి'
     },
-    official: {
-      title: 'అధికారి',
-      description: 'పరిపాలనా పర్యవేక్షణ మరియు వ్యవస్థ నిర్వహణ'
-    },
+
     footer: 'స్వాస్థ్య లింక్ ద్వారా నడపబడే సురక్షిత ఆరోగ్య సేవల నిర్వహణ వేదిక',
     loginToast: {
       title: 'లాగిన్',

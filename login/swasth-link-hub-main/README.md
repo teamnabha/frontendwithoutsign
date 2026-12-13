@@ -1,73 +1,241 @@
-# Welcome to your Lovable project
+# SwasthLink – Integrated Healthcare Platform
 
-## Project info
+SwasthLink is an integrated digital healthcare platform connecting patients, doctors, and pharmacists through a unified system.
 
-**URL**: https://lovable.dev/projects/e8c6dbd4-bd1b-43e4-9f42-95ab99149fb7
+The platform provides patient health assistance, appointment management, and online consultations through four integrated portals.
 
-## How can I edit this code?
+## 1. Project Overview
 
-There are several ways of editing your application.
+SwasthLink aims to simplify healthcare access and improve communication between patients, doctors, and pharmacists.
 
-**Use Lovable**
+### Objectives
+- Provide a centralized digital healthcare platform.
+- Offer AI-powered symptom assistance.
+- Recommend suitable medical specialties.
+- Simplify appointment booking and management.
+- Enable online patient-doctor consultations.
+- Support multilingual healthcare interactions.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/e8c6dbd4-bd1b-43e4-9f42-95ab99149fb7) and start prompting.
+## 2. Integrated Portals
 
-Changes made via Lovable will be committed automatically to this repo.
+### 1. Login Portal
+- Centralized login interface.
+- Navigation to the appropriate portal.
+- Access points for patients, doctors, and pharmacists.
 
-**Use your preferred IDE**
+### 2. Patient Portal
+- Patient login and registration.
+- AI-powered symptom checker.
+- Symptom analysis and health guidance.
+- Medical specialty recommendations.
+- Appointment booking and tracking.
+- Online video consultations.
+- Multilingual assistance.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### 3. Doctor Portal
+- Doctor login and dashboard.
+- View appointment requests.
+- Accept or reject appointments.
+- Update appointment status.
+- Join video consultations.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### 4. Pharmacist Portal
+- Dedicated pharmacist interface.
+- Pharmacy-related healthcare services.
 
-Follow these steps:
+## 3. AI-Powered Symptom Checker
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+The patient portal includes an AI-powered symptom assistant.
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+### Workflow
+1. Patient enters their symptoms.
+2. Patient provides additional symptom information.
+3. The application sends the request to a Supabase Edge Function.
+4. The Edge Function communicates with the Groq AI API.
+5. AI generates patient-friendly health guidance.
+6. The system provides suggested medical specialties and urgency information.
 
-# Step 3: Install the necessary dependencies.
-npm i
+### Features
+- AI-generated symptom guidance.
+- Suggested medical specialties.
+- Urgency classification.
+- English, Telugu, Hindi, and Punjabi support.
+- Voice input and text-to-speech support.
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+**Note:** AI-generated information is for informational assistance and does not replace professional medical diagnosis or emergency care.
+
+## 4. Appointment Management
+
+### Patient Workflow
+- View doctor options.
+- Submit appointment requests.
+- Track appointment status.
+
+### Doctor Workflow
+- View appointment requests.
+- Accept or reject appointments.
+- Update appointment status.
+- Join consultations for accepted appointments.
+
+Appointment information is managed using Supabase.
+
+## 5. Video Consultation
+
+SwasthLink integrates Jitsi Meet for online patient-doctor consultations.
+
+Features:
+- Shared consultation rooms.
+- Audio and video interaction.
+- Appointment-based consultation navigation.
+- Access to consultations after appointment acceptance.
+
+The current implementation uses the public Jitsi Meet service.
+
+## 6. Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React, TypeScript |
+| Build Tool | Vite |
+| Styling | Tailwind CSS |
+| UI Components | shadcn/ui |
+| Icons | Lucide React |
+| Backend Services | Supabase |
+| Database | Supabase |
+| Serverless Functions | Supabase Edge Functions |
+| AI Integration | Groq API |
+| Video Consultation | Jitsi Meet |
+| Deployment | Vercel |
+| Version Control | Git, GitHub |
+| IDE | Qoder |
+
+## 7. Project Architecture
+
+```text
+SwasthLink/
+├── login/
+│   └── swasth-link-hub-main/
+├── patient/
+│   └── integration-user-main/
+│       └── Patient/
+│           └── heal-buddy-dash-65-main/
+├── doctor/
+│   └── doctor-main/
+├── pharmacist/
+│   └── pharmacist-main/
+├── supabase/
+│   └── functions/
+│       ├── symptom-assistant/
+│       └── doctor-appointments/
+├── build-all.mjs
+├── vercel.json
+├── .gitignore
+└── README.md
 ```
 
-**Edit a file directly in GitHub**
+### Application Routes
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+| Portal | Route |
+|---|---|
+| Login | `/` |
+| Patient | `/patient/` |
+| Doctor | `/doctor/` |
+| Pharmacist | `/pharmacist/` |
 
-**Use GitHub Codespaces**
+## 8. Installation and Setup
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+### Prerequisites
+- Node.js
+- npm
+- Git
+- Supabase account
+- Groq API key
 
-## What technologies are used for this project?
+### Step 1: Clone the Repository
 
-This project is built with:
+```bash
+git clone https://github.com/teamnabha/frontendwithoutsign.git
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+### Step 2: Navigate to the Project
 
-## How can I deploy this project?
+```bash
+cd frontendwithoutsign
+```
 
-Simply open [Lovable](https://lovable.dev/projects/e8c6dbd4-bd1b-43e4-9f42-95ab99149fb7) and click on Share -> Publish.
+### Step 3: Install Dependencies
 
-## Can I connect a custom domain to my Lovable project?
+```bash
+npm install --prefix login/swasth-link-hub-main
+npm install --prefix patient/integration-user-main/Patient/heal-buddy-dash-65-main
+npm install --prefix doctor/doctor-main
+npm install --prefix pharmacist/pharmacist-main
+```
 
-Yes, you can!
+### Step 4: Configure Supabase
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+Create a `.env.local` file inside:
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+`patient/integration-user-main/Patient/heal-buddy-dash-65-main/`
+
+Add the following configuration:
+
+```env
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
+```
+
+Configure the required Groq API secret in Supabase Edge Function secrets.
+
+Never commit API secrets or service role keys to GitHub.
+
+## 9. Running the Application
+
+Example – Patient Portal:
+
+```bash
+npm run dev --prefix patient/integration-user-main/Patient/heal-buddy-dash-65-main
+```
+
+Example – Doctor Portal:
+
+```bash
+npm run dev --prefix doctor/doctor-main
+```
+
+Use the corresponding application directory to run the other portals.
+
+## 10. Build and Deployment
+
+The four frontend applications are combined into one deployment using the root build script.
+
+Run from the repository root:
+
+```bash
+node build-all.mjs
+```
+
+The combined output structure is:
+
+```text
+dist/
+├── index.html
+├── patient/
+│   └── index.html
+├── doctor/
+│   └── index.html
+└── pharmacist/
+    └── index.html
+```
+
+The project is configured for deployment using Vercel.
+
+Production URL:
+
+https://swasthlink-integrated.vercel.app
+
+## 11. Security Considerations
+
+- Keep environment variables outside version control.
+- Never expose Supabase service role keys in frontend code.
+- Configure appropriate Supabase Row Level Security policies
